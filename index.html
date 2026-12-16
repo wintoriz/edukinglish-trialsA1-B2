@@ -534,12 +534,17 @@
 
       <!-- Action Buttons: Copy for WhatsApp, Practice Weakest Area, Retry -->
       <div class="dossier-card rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-3">
-        <button
-          onclick="copyReportToClipboard()"
-          class="btn-detective w-full sm:w-auto px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2 cursor-pointer"
-        >
-          <span>📋 Copiar Reporte para WhatsApp</span>
-        </button>
+        <div class="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
+          <button
+            onclick="copyReportToClipboard()"
+            class="btn-detective w-full sm:w-auto px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <span>📋 Copiar Reporte para WhatsApp</span>
+          </button>
+          <span id="sheets-post-status" class="text-xs font-mono-code px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-300">
+            ⏳ Enviando calificación a Sheets...
+          </span>
+        </div>
 
         <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto justify-end">
           <button
@@ -564,56 +569,47 @@
   <script>
     /**
      * ============================================================================
+     * GOOGLE SHEETS & APPS SCRIPT ENDPOINTS
+     * ============================================================================
+     */
+    const SHEET_ID = "107ubDl7K5ZmUUOeXOgFecUixXr2vpqYsK0Eqln6A3hE";
+    const GVIZ_ENDPOINT = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=Banco_Reactivos`;
+    const DEFAULT_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwBis2JqIR7KGKtTRoZSlgGXNRqmAmFXtWt0WVVcR5HJQREDdZxgtxDMW8lUOHJWzKx/exec";
+    let APPS_SCRIPT_URL = DEFAULT_APPS_SCRIPT_URL;
+
+    /**
+     * ============================================================================
      * SMART IMAGE URL RESOLVER (GITHUB ASSETS & GOOGLE DRIVE THUMBNAIL ENDPOINT)
      * Converts any Google Drive share URL into drive.google.com/thumbnail?id=...&sz=w1000
      * with automatic fallback to lh3.googleusercontent.com/d/... and SVG portrait.
      * ============================================================================
      */
-    function extractGoogleDriveFileId(rawUrl) {
-      if (!rawUrl || typeof rawUrl !== "string") return "";
-      const trimmed = rawUrl.trim();
+    function normalizeImageUrl(url) {
+      if (!url || typeof url !== "string") return "";
+      const trimmed = url.trim();
       if (!trimmed) return "";
 
-      // Matches /file/d/FILE_ID/... or /d/FILE_ID
-      const pathMatch = trimmed.match(/(?:drive\.google\.com\/(?:file\/d\/|d\/)|lh3\.googleusercontent\.com\/d\/)([a-zA-Z0-9_-]{15,})/);
-      if (pathMatch && pathMatch[1]) return pathMatch[1];
+      // 1. Match Google Drive /file/d/<FILE_ID>/...
+      const filePathMatch = trimmed.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]{15,})/);
+      if (filePathMatch && filePathMatch[1]) {
+        return `https://drive.google.com/thumbnail?id=${filePathMatch[1]}&sz=w1000`;
+      }
 
-      // Matches ?id=FILE_ID or &id=FILE_ID (open?id=, uc?id=, thumbnail?id=)
+      // 2. Match Google Drive query param ?id=<FILE_ID> or &id=<FILE_ID> (open, uc, thumbnail)
       if (trimmed.includes("drive.google.com") || trimmed.includes("docs.google.com")) {
-        const queryMatch = trimmed.match(/[?&]id=([a-zA-Z0-9_-]{15,})/);
-        if (queryMatch && queryMatch[1]) return queryMatch[1];
+        const queryIdMatch = trimmed.match(/[?&]id=([a-zA-Z0-9_-]{15,})/);
+        if (queryIdMatch && queryIdMatch[1]) {
+          return `https://drive.google.com/thumbnail?id=${queryIdMatch[1]}&sz=w1000`;
+        }
       }
 
-      return "";
-    }
-
-    function resolveCharacterImageUrl(rawUrl) {
-      if (!rawUrl || typeof rawUrl !== "string") return { primary: "", secondary: "" };
-      const trimmed = rawUrl.trim();
-      if (!trimmed) return { primary: "", secondary: "" };
-
-      const driveId = extractGoogleDriveFileId(trimmed);
-      if (driveId) {
-        return {
-          primary: `https://drive.google.com/thumbnail?id=${driveId}&sz=w1000`,
-          secondary: `https://lh3.googleusercontent.com/d/${driveId}`
-        };
+      // 3. Match standalone 25–45 character Google Drive File ID pasted directly
+      if (/^[a-zA-Z0-9_-]{25,45}$/.test(trimmed)) {
+        return `https://drive.google.com/thumbnail?id=${trimmed}&sz=w1000`;
       }
 
-      return { primary: trimmed, secondary: "" };
-    }
-
-    function handleCharacterImageFallback(imgEl) {
-      const secondaryUrl = imgEl.getAttribute("data-secondary-src");
-      if (secondaryUrl && imgEl.getAttribute("data-tried-secondary") !== "true") {
-        imgEl.setAttribute("data-tried-secondary", "true");
-        imgEl.src = secondaryUrl;
-        return;
-      }
-      imgEl.style.display = "none";
-      if (imgEl.nextElementSibling) {
-        imgEl.nextElementSibling.classList.remove("hidden");
-      }
+      // 4. Relative GitHub Pages paths (e.g. assets/dogito_01.jpg) or direct HTTPS image URLs
+      return trimmed;
     }
 
     /**
@@ -647,8 +643,26 @@
           </div>`;
       }
 
-      // Kids & Teens Mode: Custom SVG Character Portraits (Dogito, Mooney, Kingly)
+      // Kids & Teens Mode: Custom SVG Character Portraits (Dogito, Mrs. Neigh, Mooney, Kingly)
       const char = (task.character || "").toLowerCase();
+      if (char.includes("neigh")) {
+        return `
+          <div class="flex flex-col items-center justify-center p-4 bg-gradient-to-br from-rose-500/20 via-emerald-500/10 to-slate-900 rounded-2xl border border-rose-400/35">
+            <svg viewBox="0 0 120 120" class="w-24 h-24 drop-shadow" fill="none">
+              <circle cx="60" cy="60" r="52" fill="#3f1d2e" stroke="#fb7185" stroke-width="3"/>
+              <path d="M22 58C8 44 8 28 18 24C25 34 28 45 30 55" fill="#10b981" opacity="0.85"/>
+              <path d="M98 58C112 44 112 28 102 24C95 34 92 45 90 55" fill="#10b981" opacity="0.85"/>
+              <path d="M36 52C34 34 48 26 60 26C72 26 86 34 84 52" fill="#e11d48"/>
+              <ellipse cx="60" cy="66" rx="21" ry="25" fill="#d6a27e"/>
+              <path d="M45 34L42 21L52 28L60 19L68 28L78 21L75 34H45Z" fill="#f59e0b" stroke="#fef08a" stroke-width="1.5"/>
+              <circle cx="51" cy="60" r="3.5" fill="#1e293b"/>
+              <circle cx="69" cy="60" r="3.5" fill="#1e293b"/>
+              <ellipse cx="60" cy="75" rx="11" ry="7" fill="#f3d2b3"/>
+              <path d="M55 78C58 81 62 81 65 78" stroke="#78350f" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span class="mt-2 text-xs font-bold text-rose-300">🦄 Mrs. Neigh • ${task.cefr}</span>
+          </div>`;
+      }
       if (char.includes("dogito")) {
         return `
           <div class="flex flex-col items-center justify-center p-4 bg-gradient-to-br from-emerald-500/20 via-amber-500/10 to-slate-900 rounded-2xl border border-emerald-400/35">
@@ -1001,10 +1015,8 @@
         if (bestFull) document.getElementById("best-full-score").textContent = bestFull + "%";
         document.getElementById("total-attempts").textContent = attempts;
 
-        if (savedScriptUrl) {
-          APPS_SCRIPT_URL = savedScriptUrl;
-          document.getElementById("apps-script-input").value = savedScriptUrl;
-        }
+        APPS_SCRIPT_URL = savedScriptUrl || DEFAULT_APPS_SCRIPT_URL;
+        document.getElementById("apps-script-input").value = APPS_SCRIPT_URL;
 
         if (parseInt(streak, 10) > 0) {
           const streakBadge = document.getElementById("header-streak-badge");
@@ -1120,15 +1132,37 @@
     }
 
     function sendResultsToSheets(payload) {
-      if (!APPS_SCRIPT_URL || !APPS_SCRIPT_URL.startsWith("http")) return;
+      const statusBadge = document.getElementById("sheets-post-status");
+      if (!APPS_SCRIPT_URL || !APPS_SCRIPT_URL.startsWith("http")) {
+        if (statusBadge) statusBadge.textContent = "⚪ Sin enlace de Sheets";
+        return;
+      }
+
+      if (statusBadge) {
+        statusBadge.textContent = "⏳ Guardando en Resultados_Alumnos...";
+        statusBadge.className = "text-xs font-mono-code px-3 py-1.5 rounded-lg bg-slate-900 border border-cyan-500/40 text-cyan-300";
+      }
+
       fetch(APPS_SCRIPT_URL, {
         method: "POST",
         mode: "no-cors",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(payload)
       })
-        .then(() => showToast("Resultados guardados en Resultados_Alumnos.", "success"))
-        .catch(err => console.warn("Sheets POST error:", err));
+        .then(() => {
+          if (statusBadge) {
+            statusBadge.textContent = "✅ Guardado en Resultados_Alumnos";
+            statusBadge.className = "text-xs font-mono-code px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-300";
+          }
+          showToast("Resultados guardados en Resultados_Alumnos.", "success");
+        })
+        .catch(err => {
+          console.warn("Sheets POST error:", err);
+          if (statusBadge) {
+            statusBadge.textContent = "⚠️ Error al enviar a Sheets";
+            statusBadge.className = "text-xs font-mono-code px-3 py-1.5 rounded-lg bg-rose-500/15 border border-rose-500/40 text-rose-300";
+          }
+        });
     }
 
     function toggleSettingsModal(show) {
@@ -1138,8 +1172,9 @@
     }
 
     function saveTeacherSettings() {
-      const urlVal = document.getElementById("apps-script-input").value.trim();
+      const urlVal = document.getElementById("apps-script-input").value.trim() || DEFAULT_APPS_SCRIPT_URL;
       APPS_SCRIPT_URL = urlVal;
+      document.getElementById("apps-script-input").value = urlVal;
       try {
         localStorage.setItem("edukinglish_apps_script_url", urlVal);
       } catch (e) {}
@@ -1197,7 +1232,10 @@
         if (pool.length === 0) continue;
 
         // Age-appropriate audience filtering
-        if (ageMode === "kids" || ageMode === "teens") {
+        if (ageMode === "kids") {
+          const kidsPool = pool.filter(t => t.audience !== "Adultos_B2" && t.audience !== "Jovenes_Adultos");
+          if (kidsPool.length > 0) pool = kidsPool;
+        } else if (ageMode === "teens") {
           const nonAdultPool = pool.filter(t => t.audience !== "Adultos_B2");
           if (nonAdultPool.length > 0) pool = nonAdultPool;
         } else if (ageMode === "adults") {
@@ -1367,21 +1405,21 @@
      * ============================================================================
      */
     function buildSceneVisualHtml(task) {
-      const resolved = resolveCharacterImageUrl(task.imageUrl);
+      const resolvedUrl = normalizeImageUrl(task.imageUrl);
       const fallbackPortrait = getSceneVisualPortrait(task, state.ageMode);
 
-      if (!resolved.primary || state.ageMode === "adults") {
+      if (!resolvedUrl || state.ageMode === "adults") {
         return fallbackPortrait;
       }
 
       return `
         <div class="relative rounded-2xl overflow-hidden border border-slate-700/80 bg-slate-900 flex items-center justify-center">
           <img
-            src="${resolved.primary}"
-            data-secondary-src="${resolved.secondary}"
+            src="${resolvedUrl}"
             alt="${task.character} — ${task.id}"
+            referrerpolicy="no-referrer"
             class="w-full max-h-56 object-cover"
-            onerror="handleCharacterImageFallback(this)"
+            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
           />
           <div class="hidden w-full">${fallbackPortrait}</div>
           <span class="absolute bottom-2 right-2 px-2.5 py-0.5 rounded-full bg-slate-950/80 border border-slate-700 text-[11px] font-bold text-amber-300">
@@ -2494,19 +2532,34 @@
         weakBtn.textContent = `🎯 Reforzar ${weakestSkillName} (${testedSkills[0].pct}%)`;
       }
 
+      const maxReachedLevel = state.results.reduce((maxLvl, r) => (r.earnedPct >= 60 && r.level > maxLvl ? r.level : maxLvl), 1);
+
+      // Convert skill percentages to 0-10 scale for Resultados_Alumnos formulas (=SUM(E:G) -> max 30)
+      const readingTenScale = skillMetrics[0].pct !== null ? Number((skillMetrics[0].pct / 10).toFixed(1)) : 0;
+      const listeningTenScale = skillMetrics[1].pct !== null ? Number((skillMetrics[1].pct / 10).toFixed(1)) : 0;
+      const speakingTenScale = skillMetrics[2].pct !== null ? Number((skillMetrics[2].pct / 10).toFixed(1)) : 0;
+
       const reportPayload = {
-        Fecha: new Date().toLocaleString("es-MX"),
+        studentName: state.agentName,
+        ageGroup: state.ageMode,
+        reading: readingTenScale,
+        listening: listeningTenScale,
+        speaking: speakingTenScale,
+        maxLevel: `Nivel ${maxReachedLevel} (${rankTitle})`,
+        weakestSkill: weakestSkillName,
+        notes: `${modeLabel} | Global: ${avgPct}% (${state.score}/${maxPts} pts +${state.bonusPoints} bonus)`
+      };
+
+      window.__latestReportSummary = {
         Nombre_Alumno: state.agentName,
         Edad_Grupo: state.ageGroupLabel,
+        Nivel_Alcanzado: rankTitle,
+        Puntaje_Total: avgPct,
         Puntaje_Reading: skillMetrics[0].pct ?? 0,
         Puntaje_Listening: skillMetrics[1].pct ?? 0,
         Puntaje_Speaking: skillMetrics[2].pct ?? 0,
-        Puntaje_Total: avgPct,
-        Nivel_Alcanzado: rankTitle,
-        Area_Refuerzo: weakestSkillName,
-        Detalles_Sesion: `${modeLabel} | Base: ${state.score}/${maxPts} pts | Bonus: ${state.bonusPoints}`
+        Area_Refuerzo: weakestSkillName
       };
-      window.__latestReportPayload = reportPayload;
 
       sendResultsToSheets(reportPayload);
     }
@@ -2537,7 +2590,7 @@
     }
 
     function copyReportToClipboard() {
-      const r = window.__latestReportPayload;
+      const r = window.__latestReportSummary;
       if (!r) return;
 
       const textSummary =

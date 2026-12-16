@@ -1,0 +1,2570 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edukinglish Trials — A1 to B2 Progressive Practice</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #0b1120;
+      --bg-card: #151f32;
+      --accent-amber: #f59e0b;
+      --accent-emerald: #10b981;
+      --accent-coral: #f43f5e;
+      --accent-cyan: #38bdf8;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-deep);
+      color: #f8fafc;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.09), transparent 38%),
+        radial-gradient(circle at 85% 80%, rgba(245, 158, 11, 0.09), transparent 38%);
+      min-height: 100vh;
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Fredoka', sans-serif;
+      letter-spacing: 0.01em;
+    }
+
+    /* Adult Executive Mode overrides */
+    body.mode-adult {
+      font-family: 'Inter', sans-serif;
+      background-color: #090d16;
+      background-image:
+        radial-gradient(circle at 20% 10%, rgba(99, 102, 241, 0.08), transparent 45%),
+        radial-gradient(circle at 80% 90%, rgba(16, 185, 129, 0.06), transparent 45%);
+    }
+    body.mode-adult h1,
+    body.mode-adult h2,
+    body.mode-adult h3,
+    body.mode-adult h4,
+    body.mode-adult .font-display {
+      font-family: 'Inter', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Stage Themes (A1 Meadow / A2 Lab / B1 Summit / B2 Executive) */
+    body.stage-a1:not(.mode-adult) {
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(16, 185, 129, 0.16), transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(250, 204, 21, 0.13), transparent 42%);
+    }
+    body.stage-a2:not(.mode-adult) {
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(56, 189, 248, 0.15), transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(244, 114, 182, 0.13), transparent 42%);
+    }
+    body.stage-b1:not(.mode-adult) {
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(245, 158, 11, 0.17), transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(168, 85, 247, 0.15), transparent 42%);
+    }
+    body.stage-b2:not(.mode-adult) {
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(139, 92, 246, 0.18), transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(236, 72, 153, 0.14), transparent 42%);
+    }
+
+    .dossier-card {
+      background: linear-gradient(145deg, #162033 0%, #101827 100%);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      box-shadow: 0 12px 32px -8px rgba(2, 6, 23, 0.72);
+    }
+    body.mode-adult .dossier-card {
+      background: linear-gradient(145deg, #111827 0%, #0b101b 100%);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      box-shadow: 0 10px 28px -10px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Tactile Game Buttons */
+    .btn-detective {
+      transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 4px 0 rgba(9, 13, 22, 0.85);
+    }
+    .btn-detective:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+    .btn-detective:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(9, 13, 22, 0.85);
+    }
+    body.mode-adult .btn-detective {
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Audio Waveform Animation */
+    .wave-bar {
+      width: 5px;
+      height: 10px;
+      border-radius: 9999px;
+      background-color: #38bdf8;
+      transition: height 0.15s ease;
+    }
+    .wave-active .wave-bar {
+      animation: soundWave 0.72s ease-in-out infinite alternate;
+    }
+    .wave-active .wave-bar:nth-child(2) { animation-delay: 0.1s; }
+    .wave-active .wave-bar:nth-child(3) { animation-delay: 0.25s; }
+    .wave-active .wave-bar:nth-child(4) { animation-delay: 0.15s; }
+    .wave-active .wave-bar:nth-child(5) { animation-delay: 0.3s; }
+    .wave-active .wave-bar:nth-child(6) { animation-delay: 0.05s; }
+    .wave-active .wave-bar:nth-child(7) { animation-delay: 0.2s; }
+
+    @keyframes soundWave {
+      0% { height: 8px; background-color: #38bdf8; }
+      100% { height: 34px; background-color: #f59e0b; }
+    }
+
+    /* Pulse Ring for Microphone */
+    @keyframes micPulse {
+      0% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.65); }
+      70% { box-shadow: 0 0 0 14px rgba(244, 63, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0); }
+    }
+    .mic-recording {
+      animation: micPulse 1.4s infinite;
+    }
+
+    /* Level Up Badge Pop Animation */
+    @keyframes levelUpPop {
+      0% { transform: scale(0.7); opacity: 0; }
+      60% { transform: scale(1.12); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .level-up-badge {
+      animation: levelUpPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* Smooth Fade Transition */
+    .fade-in {
+      animation: fadeIn 0.28s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- Toast Notification Banner (Replaces alert()) -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
+
+  <!-- Teacher Settings Modal (Apps Script URL & Sheet Sync) -->
+  <div id="settings-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="dossier-card rounded-2xl max-w-lg w-full p-6 space-y-4 border border-amber-500/40 fade-in">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-white flex items-center gap-2">
+          <span>⚙️ Configuración de Google Sheets (180 Reactivos)</span>
+        </h3>
+        <button onclick="toggleSettingsModal(false)" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <p class="text-xs text-slate-300 leading-relaxed">
+        Esta aplicación carga automáticamente las 180 variantes (60 Reading, 60 Listening, 60 Speaking) e imágenes desde <strong>Edukinglish - Evaluación Progresiva (A1 a B2)</strong> (<code class="text-amber-300">107ubDl7K5ZmUUOeXOgFecUixXr2vpqYsK0Eqln6A3hE</code>).
+      </p>
+
+      <div class="space-y-1.5">
+        <label for="apps-script-input" class="block text-xs font-semibold uppercase tracking-wider text-slate-400">
+          URL de Google Apps Script (Opcional — para guardar en Resultados_Alumnos)
+        </label>
+        <input
+          id="apps-script-input"
+          type="url"
+          placeholder="https://script.google.com/macros/s/.../exec"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-600 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-amber-400"
+        />
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+        <div class="flex items-center gap-2">
+          <button
+            onclick="syncFromGoogleSheet(true)"
+            class="px-3.5 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-cyan-200 text-xs font-bold cursor-pointer"
+          >
+            🔄 Sincronizar Sheet
+          </button>
+          <button
+            onclick="resetSeenHistory()"
+            class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-300 text-xs font-semibold cursor-pointer"
+            title="Reinicia el historial de reactivos ya vistos"
+          >
+            🧹 Limpiar Historial
+          </button>
+        </div>
+        <button
+          onclick="saveTeacherSettings()"
+          class="btn-detective px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs cursor-pointer"
+        >
+          Guardar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main App Wrapper -->
+  <div class="max-w-4xl mx-auto px-4 py-5 sm:py-8">
+
+    <!-- Top Academy Header -->
+    <header class="dossier-card rounded-2xl p-4 sm:p-5 mb-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <!-- Crest / Emblem -->
+        <div id="header-emblem-box" class="w-14 h-14 rounded-2xl bg-slate-900 border border-amber-500/40 flex items-center justify-center shrink-0 shadow-inner">
+          <svg viewBox="0 0 64 64" class="w-11 h-11" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Edukinglish Crest">
+            <path d="M32 4L54 13V30C54 44.5 44.6 55.8 32 60C19.4 55.8 10 44.5 10 30V13L32 4Z" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5"/>
+            <path d="M18 34L15 20L24 26L32 16L40 26L49 20L46 34H18Z" fill="#f59e0b" stroke="#fef08a" stroke-width="1.5" stroke-linejoin="round"/>
+            <rect x="18" y="36" width="28" height="4" rx="2" fill="#38bdf8"/>
+            <circle cx="32" cy="27" r="2.5" fill="#10b981"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="header-brand-pill" class="text-xs font-mono-code uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-400 border border-amber-500/30">Edukinglish Academy</span>
+            <span id="sheet-sync-badge" class="text-[11px] font-mono-code px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 border border-slate-700">⏳ Conectando Sheet...</span>
+            <span id="header-streak-badge" class="hidden text-xs font-mono-code px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">🔥 Racha: 0</span>
+          </div>
+          <h1 id="header-main-title" class="text-xl sm:text-2xl font-bold tracking-tight text-white mt-1">Edukinglish Trials: A1 → B2 Practice</h1>
+          <p id="header-subtitle" class="text-xs sm:text-sm text-slate-400">Banco Dinámico de 180 Reactivos • Selección Aleatoria Progresiva (10 Niveles)</p>
+        </div>
+      </div>
+
+      <!-- Live HUD Stats or Teacher Gear -->
+      <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+        <div id="hud-panel" class="hidden flex items-center gap-3 bg-slate-900/90 border border-slate-700/80 px-3.5 py-2 rounded-xl w-full sm:w-auto justify-between sm:justify-end">
+          <div class="text-center">
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Perfil</div>
+            <div id="hud-agent-name" class="text-xs font-bold text-cyan-400 truncate max-w-[90px]">Student</div>
+          </div>
+          <div class="h-6 w-px bg-slate-700"></div>
+          <div class="text-center">
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Progreso</div>
+            <div id="hud-progress" class="text-xs font-mono-code font-bold text-white">1 / 30</div>
+          </div>
+          <div class="h-6 w-px bg-slate-700"></div>
+          <div class="text-center">
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Puntos</div>
+            <div id="hud-score" class="text-sm font-mono-code font-extrabold text-amber-400">0</div>
+          </div>
+          <button onclick="returnToHub()" title="Volver al Inicio" class="ml-1 p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold cursor-pointer">
+            Inicio
+          </button>
+        </div>
+
+        <button
+          id="btn-open-settings"
+          onclick="toggleSettingsModal(true)"
+          title="Configuración de Google Sheets"
+          class="p-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 text-xs font-bold cursor-pointer shrink-0"
+        >
+          ⚙️
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== VIEW 1: ACADEMY HUB (HOME) ==================== -->
+    <main id="view-hub" class="fade-in space-y-6">
+      <!-- Age-Adaptive Profile & Welcome Card -->
+      <section class="dossier-card rounded-2xl p-5 sm:p-6">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+          <div class="md:col-span-7 space-y-3" id="hub-welcome-area">
+            <!-- Dynamically adapted when age group changes -->
+          </div>
+
+          <div class="md:col-span-5 bg-slate-900/90 border border-slate-700/80 rounded-xl p-4 space-y-3">
+            <div>
+              <label for="agent-name-input" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">
+                Nombre del Estudiante
+              </label>
+              <input
+                id="agent-name-input"
+                type="text"
+                placeholder="Ej. Sofía M."
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-600 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-amber-400"
+              />
+            </div>
+
+            <div>
+              <label for="age-group-select" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">
+                Rango de Edad (Adapta Interfaz y Nivel)
+              </label>
+              <select
+                id="age-group-select"
+                onchange="applyAgeModeTheme()"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-600 text-white text-sm focus:outline-none focus:border-amber-400"
+              >
+                <option value="kids">🐶 Niños (8–10 años) • Explorers (A1 → B1)</option>
+                <option value="teens">🐱 Jóvenes (11–16 años) • Detectives & Leaders (A1 → B2)</option>
+                <option value="adults">💼 Adultos (+17 años) • B2 Pathfinders Ejecutivo (A1 → B2)</option>
+              </select>
+            </div>
+
+            <button
+              onclick="startSession('full')"
+              class="btn-detective w-full py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span>🚀 Práctica Completa (30 Retos Aleatorios)</span>
+            </button>
+            <div class="flex items-center justify-between text-[11px] text-slate-400 pt-1">
+              <span>Mejor Ruta Completa: <strong id="best-full-score" class="text-amber-400">--</strong></span>
+              <span>Intentos: <strong id="total-attempts" class="text-cyan-400">0</strong></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4-Stage CEFR Progression Roadmap (A1 -> A2/A2+ -> B1 -> B2) -->
+      <section class="dossier-card rounded-2xl p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-amber-400">Ruta Progresiva de 10 Niveles (A1 → B2)</h3>
+          <span class="text-xs text-slate-400">Cada reinicio selecciona variantes nuevas sin repetir</span>
+        </div>
+        <div id="roadmap-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <!-- Populated dynamically by applyAgeModeTheme() -->
+        </div>
+      </section>
+
+      <!-- Individual Skill Mission Selector Cards -->
+      <section>
+        <div class="flex items-center justify-between mb-3 px-1">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-slate-400">O practica una habilidad individual (10 Niveles progresivos)</h3>
+          <span class="text-xs text-slate-500">60 variantes por habilidad</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Mission 1: Reading -->
+          <div class="dossier-card rounded-2xl p-5 flex flex-col justify-between border-t-4 border-t-cyan-400">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-mono-code font-bold text-cyan-400 bg-cyan-500/10 px-2.5 py-1 rounded-lg">BLOQUE 01</span>
+                <span class="text-lg">📖</span>
+              </div>
+              <h4 class="text-lg font-bold text-white">Reading Comprehension</h4>
+              <p class="text-xs font-semibold text-cyan-300 mb-2">10 Niveles Aleatorios (A1 → B2)</p>
+              <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                Lecturas adaptadas a tu edad con <strong>3 vidas de lupa</strong>, bonificación por velocidad y retroalimentación gramatical instantánea.
+              </p>
+            </div>
+            <button
+              onclick="startSession('reading')"
+              class="btn-detective w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 font-bold text-xs cursor-pointer"
+            >
+              Practicar Reading (10 Niveles)
+            </button>
+          </div>
+
+          <!-- Mission 2: Listening -->
+          <div class="dossier-card rounded-2xl p-5 flex flex-col justify-between border-t-4 border-t-amber-400">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-mono-code font-bold text-amber-400 bg-amber-500/10 px-2.5 py-1 rounded-lg">BLOQUE 02</span>
+                <span class="text-lg">🎧</span>
+              </div>
+              <h4 class="text-lg font-bold text-white">Listening Comprehension</h4>
+              <p class="text-xs font-semibold text-amber-300 mb-2">10 Niveles Aleatorios (A1 → B2)</p>
+              <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                Audios nativos en inglés con selector de velocidad (<code class="text-amber-200">0.8x / 1.0x</code>) y regla de <strong>2 escuchas limpias</strong> por reto.
+              </p>
+            </div>
+            <button
+              onclick="startSession('listening')"
+              class="btn-detective w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-amber-500/20 border border-amber-500/40 text-amber-300 font-bold text-xs cursor-pointer"
+            >
+              Practicar Listening (10 Niveles)
+            </button>
+          </div>
+
+          <!-- Mission 3: 100% Auto-Graded Speaking -->
+          <div class="dossier-card rounded-2xl p-5 flex flex-col justify-between border-t-4 border-t-emerald-400">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-mono-code font-bold text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-lg">BLOQUE 03</span>
+                <span class="text-lg">🎙️</span>
+              </div>
+              <h4 class="text-lg font-bold text-white">Speaking (100% Autocalificable)</h4>
+              <p class="text-xs font-semibold text-emerald-300 mb-2">10 Niveles Aleatorios (A1 → B2)</p>
+              <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                <strong>Niveles 1–6:</strong> Escáner de palabras clave hasta el <strong>100% de la oración</strong>.<br/>
+                <strong>Niveles 7–10:</strong> Preguntas abiertas evaluadas automáticamente por fluidez y conectores.
+              </p>
+            </div>
+            <button
+              onclick="startSession('speaking')"
+              class="btn-detective w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-bold text-xs cursor-pointer"
+            >
+              Practicar Speaking (10 Niveles)
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== VIEW 2: ACTIVE MISSION ARENA ==================== -->
+    <section id="view-arena" class="hidden fade-in space-y-4">
+      <!-- Live 10-Level Escalation Ladder Bar -->
+      <div class="dossier-card rounded-2xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="arena-skill-badge" class="px-3 py-1 rounded-lg text-xs font-mono-code font-bold uppercase bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+              READING
+            </span>
+            <span id="arena-level-pill" class="px-3 py-1 rounded-lg text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+              Nivel 1 / 10 • A1
+            </span>
+            <span id="level-up-announcement" class="hidden level-up-badge px-2.5 py-0.5 rounded-full text-[11px] font-mono-code font-extrabold bg-amber-400 text-slate-950">
+              ⬆️ LEVEL UP!
+            </span>
+          </div>
+
+          <!-- Dynamic Game Mechanics Bar (Lives + Timer + Combo) -->
+          <div class="flex items-center gap-3">
+            <div id="arena-combo-pill" class="hidden px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-mono-code font-bold">
+              ⚡ COMBO x2
+            </div>
+
+            <!-- Reading Lives -->
+            <div id="arena-lives-box" class="hidden flex items-center gap-1 text-sm" title="Vidas de Lupa">
+              <span class="text-xs text-slate-400 mr-1">Vidas:</span>
+              <span id="arena-lives-icons" class="tracking-widest">🔍🔍🔍</span>
+            </div>
+
+            <!-- Speed Bonus Timer -->
+            <div id="arena-timer-box" class="hidden flex items-center gap-1.5 bg-slate-900 px-3 py-1 rounded-lg border border-slate-700">
+              <span class="text-xs text-slate-400">⏱️</span>
+              <span id="arena-timer-val" class="text-xs font-mono-code font-bold text-emerald-400">60s</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 10-Step Visual Level Progress Ladder -->
+        <div id="level-ladder-bar" class="grid grid-cols-10 gap-1.5 pt-1">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- Dynamic Task Content Container -->
+      <div id="arena-task-card" class="dossier-card rounded-2xl p-5 sm:p-7 space-y-5">
+        <!-- Populated dynamically by JS -->
+      </div>
+
+      <!-- Instant Pedagogical Feedback & Next Button -->
+      <div id="arena-feedback-box" class="hidden dossier-card rounded-2xl p-5 border-l-4 space-y-4 fade-in">
+        <div class="flex items-start gap-3">
+          <div id="feedback-icon" class="text-2xl mt-0.5">✅</div>
+          <div class="flex-1 space-y-1.5">
+            <h4 id="feedback-title" class="font-bold text-base text-white">¡Respuesta Evaluada!</h4>
+            <p id="feedback-explanation" class="text-sm text-slate-300 leading-relaxed"></p>
+            <div id="feedback-rubric-details" class="hidden pt-2 text-xs text-slate-300 space-y-1 bg-slate-900/70 p-3 rounded-xl border border-slate-700/80"></div>
+          </div>
+        </div>
+        <div class="flex justify-end">
+          <button
+            id="btn-next-task"
+            onclick="advanceTask()"
+            class="btn-detective px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm cursor-pointer"
+          >
+            Siguiente Nivel →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: FINAL ACADEMY REPORT ==================== -->
+    <section id="view-report" class="hidden fade-in space-y-6">
+      <div class="dossier-card rounded-2xl p-6 sm:p-8 text-center relative overflow-hidden">
+        <div class="inline-block px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-400 text-xs font-mono-code uppercase tracking-wider mb-3">
+          Diagnóstico de Progreso — Edukinglish
+        </div>
+        <h2 id="report-rank-title" class="text-2xl sm:text-3xl font-bold text-white">
+          A2 Detectives — Mooney's Star
+        </h2>
+        <p id="report-agent-subtitle" class="text-sm text-slate-400 mt-1">
+          Estudiante • Categoría
+        </p>
+
+        <!-- Overall Score Circle -->
+        <div class="my-6 inline-flex flex-col items-center justify-center w-36 h-36 rounded-full bg-slate-900 border-4 border-amber-400 shadow-lg">
+          <span class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Dominio Global</span>
+          <span id="report-total-score" class="text-4xl font-mono-code font-extrabold text-white mt-0.5">85%</span>
+          <span id="report-bonus-pts" class="text-[11px] text-emerald-400 font-mono-code">380 / 450 pts</span>
+        </div>
+
+        <p id="report-summary-advice" class="max-w-xl mx-auto text-sm text-slate-300 leading-relaxed">
+          ¡Excelente avance!
+        </p>
+      </div>
+
+      <!-- Two Side-by-Side Breakdowns: Skills vs CEFR Stage -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Breakdown 1: By Skill -->
+        <div class="dossier-card rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-cyan-400">1. Desglose por Habilidad</h3>
+            <span class="text-xs text-slate-400">3 Modalidades</span>
+          </div>
+          <div id="report-skill-bars" class="space-y-4">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Breakdown 2: By CEFR Stage (A1 -> B2) -->
+        <div class="dossier-card rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-amber-400">2. Dominio por Nivel CEFR (A1 → B2)</h3>
+            <span class="text-xs text-slate-400">10 Niveles</span>
+          </div>
+          <div id="report-stage-bars" class="space-y-4">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons: Copy for WhatsApp, Practice Weakest Area, Retry -->
+      <div class="dossier-card rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <button
+          onclick="copyReportToClipboard()"
+          class="btn-detective w-full sm:w-auto px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <span>📋 Copiar Reporte para WhatsApp</span>
+        </button>
+
+        <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto justify-end">
+          <button
+            id="btn-practice-weakest"
+            onclick="practiceWeakestSkill()"
+            class="btn-detective flex-1 sm:flex-initial px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-cyan-500/40 text-cyan-300 font-bold text-xs cursor-pointer"
+          >
+            🎯 Reforzar Habilidad Más Baja
+          </button>
+          <button
+            onclick="startSession(state.mode)"
+            class="btn-detective flex-1 sm:flex-initial px-4 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs cursor-pointer"
+          >
+            🎲 Nueva Ronda (Ejercicios Nuevos)
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * SMART IMAGE URL RESOLVER (GITHUB ASSETS & GOOGLE DRIVE THUMBNAIL ENDPOINT)
+     * Converts any Google Drive share URL into drive.google.com/thumbnail?id=...&sz=w1000
+     * with automatic fallback to lh3.googleusercontent.com/d/... and SVG portrait.
+     * ============================================================================
+     */
+    function extractGoogleDriveFileId(rawUrl) {
+      if (!rawUrl || typeof rawUrl !== "string") return "";
+      const trimmed = rawUrl.trim();
+      if (!trimmed) return "";
+
+      // Matches /file/d/FILE_ID/... or /d/FILE_ID
+      const pathMatch = trimmed.match(/(?:drive\.google\.com\/(?:file\/d\/|d\/)|lh3\.googleusercontent\.com\/d\/)([a-zA-Z0-9_-]{15,})/);
+      if (pathMatch && pathMatch[1]) return pathMatch[1];
+
+      // Matches ?id=FILE_ID or &id=FILE_ID (open?id=, uc?id=, thumbnail?id=)
+      if (trimmed.includes("drive.google.com") || trimmed.includes("docs.google.com")) {
+        const queryMatch = trimmed.match(/[?&]id=([a-zA-Z0-9_-]{15,})/);
+        if (queryMatch && queryMatch[1]) return queryMatch[1];
+      }
+
+      return "";
+    }
+
+    function resolveCharacterImageUrl(rawUrl) {
+      if (!rawUrl || typeof rawUrl !== "string") return { primary: "", secondary: "" };
+      const trimmed = rawUrl.trim();
+      if (!trimmed) return { primary: "", secondary: "" };
+
+      const driveId = extractGoogleDriveFileId(trimmed);
+      if (driveId) {
+        return {
+          primary: `https://drive.google.com/thumbnail?id=${driveId}&sz=w1000`,
+          secondary: `https://lh3.googleusercontent.com/d/${driveId}`
+        };
+      }
+
+      return { primary: trimmed, secondary: "" };
+    }
+
+    function handleCharacterImageFallback(imgEl) {
+      const secondaryUrl = imgEl.getAttribute("data-secondary-src");
+      if (secondaryUrl && imgEl.getAttribute("data-tried-secondary") !== "true") {
+        imgEl.setAttribute("data-tried-secondary", "true");
+        imgEl.src = secondaryUrl;
+        return;
+      }
+      imgEl.style.display = "none";
+      if (imgEl.nextElementSibling) {
+        imgEl.nextElementSibling.classList.remove("hidden");
+      }
+    }
+
+    /**
+     * ============================================================================
+     * AGE-ADAPTIVE CHARACTER / EXECUTIVE VISUAL PORTRAITS
+     * ============================================================================
+     */
+    function getSceneVisualPortrait(task, ageMode) {
+      // Adult Executive Mode: Clean, sophisticated CEFR & Grammar Badge Card (No cartoon animals)
+      if (ageMode === "adults") {
+        const stageAccent = task.level <= 4
+          ? "border-cyan-500/40 bg-cyan-950/25 text-cyan-300"
+          : task.level <= 8
+            ? "border-indigo-500/40 bg-indigo-950/25 text-indigo-300"
+            : "border-emerald-500/40 bg-emerald-950/25 text-emerald-300";
+
+        return `
+          <div class="flex flex-col justify-between p-4 rounded-2xl border ${stageAccent} h-full min-h-[140px]">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-mono-code uppercase tracking-widest opacity-80">CEFR ${task.cefr}</span>
+              <span class="text-xs font-mono-code font-bold px-2 py-0.5 rounded bg-slate-900/90 border border-slate-700">Lvl ${task.level}/10</span>
+            </div>
+            <div class="my-3">
+              <div class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Enfoque Lingüístico</div>
+              <div class="text-sm font-bold text-white mt-0.5">${task.grammar}</div>
+            </div>
+            <div class="text-[11px] text-slate-400 flex items-center gap-1.5">
+              <span>🌐</span>
+              <span>B2 Pathfinders • Executive Track</span>
+            </div>
+          </div>`;
+      }
+
+      // Kids & Teens Mode: Custom SVG Character Portraits (Dogito, Mooney, Kingly)
+      const char = (task.character || "").toLowerCase();
+      if (char.includes("dogito")) {
+        return `
+          <div class="flex flex-col items-center justify-center p-4 bg-gradient-to-br from-emerald-500/20 via-amber-500/10 to-slate-900 rounded-2xl border border-emerald-400/35">
+            <svg viewBox="0 0 120 120" class="w-24 h-24 drop-shadow" fill="none">
+              <circle cx="60" cy="60" r="52" fill="#064e3b" stroke="#34d399" stroke-width="3"/>
+              <path d="M24 58C10 46 8 32 18 28C24 36 28 45 30 55" fill="#92400e"/>
+              <path d="M96 58C110 46 112 32 102 28C96 36 92 45 90 55" fill="#92400e"/>
+              <circle cx="60" cy="64" r="26" fill="#fbbf24"/>
+              <path d="M33 52C28 64 30 78 38 80" stroke="#b45309" stroke-width="8" stroke-linecap="round"/>
+              <path d="M87 52C92 64 90 78 82 80" stroke="#b45309" stroke-width="8" stroke-linecap="round"/>
+              <path d="M44 38L41 24L52 32L60 22L68 32L79 24L76 38H44Z" fill="#f59e0b" stroke="#fef08a" stroke-width="1.5"/>
+              <circle cx="51" cy="61" r="3.5" fill="#1e293b"/>
+              <circle cx="69" cy="61" r="3.5" fill="#1e293b"/>
+              <ellipse cx="60" cy="70" rx="5" ry="3.5" fill="#1e293b"/>
+              <path d="M53 77C56 81 64 81 67 77" stroke="#78350f" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <span class="mt-2 text-xs font-bold text-emerald-300">🐶 Dogito • ${task.cefr}</span>
+          </div>`;
+      }
+      if (char.includes("kingly")) {
+        return `
+          <div class="flex flex-col items-center justify-center p-4 bg-gradient-to-br from-amber-500/20 via-purple-500/15 to-slate-900 rounded-2xl border border-amber-400/40">
+            <svg viewBox="0 0 120 120" class="w-24 h-24 drop-shadow" fill="none">
+              <circle cx="60" cy="60" r="52" fill="#451a03" stroke="#fbbf24" stroke-width="3"/>
+              <path d="M22 58C8 44 8 28 18 24C25 34 28 45 30 55" fill="#78350f"/>
+              <path d="M98 58C112 44 112 28 102 24C95 34 92 45 90 55" fill="#78350f"/>
+              <circle cx="60" cy="65" r="29" fill="#ea580c"/>
+              <circle cx="60" cy="66" r="21" fill="#fb923c"/>
+              <path d="M44 36L41 22L52 30L60 20L68 30L79 22L76 36H44Z" fill="#facc15" stroke="#fef9c3" stroke-width="1.5"/>
+              <circle cx="52" cy="62" r="3.5" fill="#1e293b"/>
+              <circle cx="68" cy="62" r="3.5" fill="#1e293b"/>
+              <ellipse cx="60" cy="71" rx="4.5" ry="3" fill="#1e293b"/>
+              <path d="M53 78C56 81 64 81 67 78" stroke="#7c2d12" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <span class="mt-2 text-xs font-bold text-amber-300">🦁 Kingly • ${task.cefr}</span>
+          </div>`;
+      }
+      return `
+        <div class="flex flex-col items-center justify-center p-4 bg-gradient-to-br from-cyan-500/20 via-pink-500/15 to-slate-900 rounded-2xl border border-cyan-400/35">
+          <svg viewBox="0 0 120 120" class="w-24 h-24 drop-shadow" fill="none">
+            <circle cx="60" cy="60" r="52" fill="#164e63" stroke="#38bdf8" stroke-width="3"/>
+            <path d="M23 58C9 45 9 30 19 26C25 35 28 45 30 55" fill="#6ee7b7" opacity="0.85"/>
+            <path d="M97 58C111 45 111 30 101 26C95 35 92 45 90 55" fill="#6ee7b7" opacity="0.85"/>
+            <polygon points="36,48 42,24 55,40" fill="#f472b6"/>
+            <polygon points="84,48 78,24 65,40" fill="#f472b6"/>
+            <circle cx="60" cy="65" r="24" fill="#f9a8d4"/>
+            <path d="M45 38L42 25L52 32L60 23L68 32L78 25L75 38H45Z" fill="#f59e0b" stroke="#fef08a" stroke-width="1.5"/>
+            <circle cx="51" cy="63" r="3.5" fill="#1e293b"/>
+            <circle cx="69" cy="63" r="3.5" fill="#1e293b"/>
+            <polygon points="60,70 56,74 64,74" fill="#be185d"/>
+            <path d="M54 79C57 82 63 82 66 79" stroke="#9d174d" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <span class="mt-2 text-xs font-bold text-cyan-300">🐱 Mooney • ${task.cefr}</span>
+        </div>`;
+    }
+
+    /**
+     * ============================================================================
+     * EMBEDDED FALLBACK BANK (COVERS LEVELS 1-10 FOR ALL 3 SKILLS OFFLINE)
+     * Live Sheet overrides this automatically with all 180 items!
+     * ============================================================================
+     */
+    const FALLBACK_BANK = [
+      // READING (Levels 1-10)
+      { id: "R01", skill: "reading", level: 1, cefr: "A1", audience: "Todos", character: "Dogito", grammar: "Verb to be & Colors", instruction: "Lee la tarjeta y elige la respuesta correcta.", content: "Hello! I am Dogito. Today I am at school. My backpack is blue and my pencil is yellow.", question: "What color is Dogito's backpack?", optA: "Blue", optB: "Red", optC: "Yellow", correctLetter: "A", keywords: [], imageUrl: "", active: "SI" },
+      { id: "R07", skill: "reading", level: 2, cefr: "A1", audience: "Todos", character: "Dogito", grammar: "Present Simple (Routines)", instruction: "Lee la rutina diaria con atención.", content: "Every morning, Dogito wakes up at seven o'clock. He eats cereal and drinks milk before school.", question: "What time does Dogito wake up?", optA: "At seven o'clock", optB: "At six o'clock", optC: "At eight o'clock", correctLetter: "A", keywords: [], imageUrl: "", active: "SI" },
+      { id: "R13", skill: "reading", level: 3, cefr: "A2", audience: "Todos", character: "Mooney", grammar: "Past Simple (Regular Verbs)", instruction: "Lee la nota de investigación.", content: "Yesterday, Agent Mooney visited the old museum. She opened a small wooden box and looked at a secret map.", question: "What did Mooney find inside the wooden box?", optA: "A secret map", optB: "A golden key", optC: "A red hat", correctLetter: "A", keywords: [], imageUrl: "", active: "SI" },
+      { id: "R19", skill: "reading", level: 4, cefr: "A2", audience: "Todos", character: "Mooney", grammar: "Past Simple (Irregular Verbs)", instruction: "Analiza el reporte de la estación.", content: "Last night, the suspect went to the train station at 9:00 PM. He bought a ticket to London and left his black umbrella on the bench.", question: "Where did the suspect leave his umbrella?", optA: "On the bench", optB: "On the train", optC: "At the ticket office", correctLetter: "A", keywords: [], imageUrl: "", active: "SI" },
+      { id: "R25", skill: "reading", level: 5, cefr: "A2+", audience: "Todos", character: "Mooney", grammar: "Past Simple vs. Past Continuous", instruction: "Lee la declaración del testigo.", content: "While Mooney was walking past the bakery at 5:00 PM, a tall man in a striped jacket suddenly ran out of the door.", question: "What was Mooney doing when the man ran out?", optA: "Walking past the bakery", optB: "Buying bread", optC: "Talking on the phone", correctLetter: "A", keywords: [], imageUrl: "", active: "SI" },
+      { id: "R31", skill: "reading", level: 6, cefr: "A2+", audience: "Todos", character: "Mooney", grammar: "Present Perfect (already / yet)", instruction: "Revisa el estado de la misión.", content: "Mooney has already checked the cameras and interviewed the guard, but she hasn't found the missing diamond yet.", question: "What hasn't Mooney done yet?", optA: "Found the missing diamond", optB: "Checked the cameras", optC: "Interviewed the guard", correctLetter: "A", keywords: [], imageUrl: "", active: "SI" },
+      { id: "R37", skill: "reading", level: 7, cefr: "B1", audience: "Todos", character: "Kingly", grammar: "Prepositions of Movement & Modals", instruction: "Sigue las instrucciones de ruta.", content: "To reach the tower, walk across the wooden bridge, go through the dark tunnel, and turn left past the fountain. You mustn't enter the restricted gate.", question: "Where should you turn left?", optA: "Past the fountain", optB: "Before the bridge", optC: "Inside the tunnel", correctLetter: "A", keywords: [], imageUrl: "", active: "SI" },
+      { id: "R43", skill: "reading", level: 8, cefr: "B1", audience: "Jovenes_Adultos", character: "Kingly", grammar: "First Conditional & Phrasal Verbs", instruction: "Lee el plan estratégico.", content: "If we find out where the boat is docking before midnight, we will pick up the documents and solve the case without alerting the press.", question: "What will happen if they locate the boat before midnight?", optA: "They will solve the case quietly", optB: "They will alert the press", optC: "They will cancel the mission", correctLetter: "A", keywords: [], imageUrl: "", active: "SI" },
+      { id: "R49", skill: "reading", level: 9, cefr: "B2", audience: "Jovenes_Adultos", character: "Kingly", grammar: "Second Conditional & Passive Voice", instruction: "Analiza el informe ejecutivo.", content: "If the regional office were relocated closer to the international airport, logistics costs would be reduced by nearly twenty percent within the first fiscal year.", question: "What would be the main benefit of relocating the office?", optA: "A 20% reduction in logistics costs", optB: "More employees hired", optC: "Faster internet speed", correctLetter: "A", keywords: [], imageUrl: "", active: "SI" },
+      { id: "R55", skill: "reading", level: 10, cefr: "B2", audience: "Adultos_B2", character: "Kingly", grammar: "Third Conditional & Contrast Connectors", instruction: "Lee el análisis de auditoría B2.", content: "Although the compliance team had flagged the discrepancy early, the supplier ignored the warning. Had they updated the encryption protocol on time, the data breach wouldn't have occurred.", question: "Why did the data breach happen according to the report?", optA: "The supplier failed to update the protocol on time", optB: "The compliance team missed the issue", optC: "The server was unplugged", correctLetter: "A", keywords: [], imageUrl: "", active: "SI" },
+
+      // LISTENING (Levels 1-10)
+      { id: "L01", skill: "listening", level: 1, cefr: "A1", audience: "Todos", character: "Dogito", grammar: "Greetings & Numbers", instruction: "Escucha el mensaje de audio.", content: "Hi! My name is Dogito. I am nine years old and I have two happy puppies.", question: "How old is Dogito?", optA: "Nine years old", optB: "Seven years old", optC: "Ten years old", correctLetter: "A", keywords: [], imageUrl: "", active: "SI" },
+      { id: "L07", skill: "listening", level: 2, cefr: "A1", audience: "Todos", character: "Dogito", grammar: "Present Continuous (Now)", instruction: "Escucha qué está pasando ahora.", content: "Look! Dogito is playing soccer with his friends in the school yard right now.", question: "What is Dogito doing right now?", optA: "Playing soccer", optB: "Sleeping in class", optC: "Eating lunch", correctLetter: "A", keywords: [], imageUrl: "", active: "SI" },
+      { id: "L13", skill: "listening", level: 3, cefr: "A2", audience: "Todos", character: "Mooney", grammar: "Past Simple (Time & Places)", instruction: "Escucha el reporte de hora y lugar.", content: "Hello team! Yesterday afternoon I arrived at the library at four thirty and talked to the librarian.", question: "When did Mooney arrive at the library?", optA: "At 4:30 PM", optB: "At 3:30 PM", optC: "At 5:30 PM", correctLetter: "A", keywords: [], imageUrl: "", active: "SI" },
+      { id: "L19", skill: "listening", level: 4, cefr: "A2", audience: "Todos", character: "Mooney", grammar: "Future with Going to", instruction: "Escucha los planes para mañana.", content: "Tomorrow morning, I am going to visit the harbor and inspect the blue boat.", question: "What is Mooney going to inspect tomorrow?", optA: "The blue boat", optB: "The red car", optC: "The green train", correctLetter: "A", keywords: [], imageUrl: "", active: "SI" },
+      { id: "L25", skill: "listening", level: 5, cefr: "A2+", audience: "Todos", character: "Mooney", grammar: "Comparatives & Descriptions", instruction: "Escucha la descripción comparativa.", content: "The second suspect is taller than the first man, and he is carrying a heavier black backpack.", question: "How is the second suspect different?", optA: "He is taller with a heavier backpack", optB: "He is shorter", optC: "He has no backpack", correctLetter: "A", keywords: [], imageUrl: "", active: "SI" },
+      { id: "L31", skill: "listening", level: 6, cefr: "A2+", audience: "Todos", character: "Mooney", grammar: "Past Continuous + When", instruction: "Escucha lo que sucedió durante la búsqueda.", content: "We were searching the garden when the lights suddenly went out.", question: "What happened while they were searching?", optA: "The lights went out", optB: "It started to snow", optC: "A phone rang", correctLetter: "A", keywords: [], imageUrl: "", active: "SI" },
+      { id: "L37", skill: "listening", level: 7, cefr: "B1", audience: "Todos", character: "Kingly", grammar: "Future Arrangements vs. Predictions", instruction: "Escucha el anuncio de viaje.", content: "Our flight is leaving at eight tonight. Look at those dark clouds—it is going to rain soon, so I will bring our raincoats.", question: "Why will the speaker bring raincoats?", optA: "Because it is going to rain soon", optB: "Because the flight is delayed", optC: "Because it is snowing", correctLetter: "A", keywords: [], imageUrl: "", active: "SI" },
+      { id: "L43", skill: "listening", level: 8, cefr: "B1", audience: "Jovenes_Adultos", character: "Kingly", grammar: "First Conditional & Advice", instruction: "Escucha la instrucción táctica.", content: "If the traffic gets worse on the highway, we should take the subway so we don't miss the keynote presentation.", question: "What should they do if traffic gets worse?", optA: "Take the subway", optB: "Cancel the presentation", optC: "Walk to the airport", correctLetter: "A", keywords: [], imageUrl: "", active: "SI" },
+      { id: "L49", skill: "listening", level: 9, cefr: "B2", audience: "Jovenes_Adultos", character: "Kingly", grammar: "Reported Speech & Modals of Deduction", instruction: "Escucha el resumen de reunión.", content: "The director mentioned that the quarterly targets might have been overly ambitious, given the unexpected supply chain delays in Asia.", question: "What did the director suggest about the quarterly targets?", optA: "They may have been too ambitious due to delays", optB: "They were easily achieved", optC: "They will be doubled next month", correctLetter: "A", keywords: [], imageUrl: "", active: "SI" },
+      { id: "L55", skill: "listening", level: 10, cefr: "B2", audience: "Adultos_B2", character: "Kingly", grammar: "Mixed Conditionals & Nuanced Tone", instruction: "Escucha la declaración ejecutiva B2.", content: "Had we invested in renewable infrastructure five years ago, our operational overhead would be significantly lower today despite rising energy prices.", question: "What is the speaker's main point?", optA: "Earlier investment would have lowered current costs", optB: "Energy prices are falling rapidly", optC: "They invested heavily five years ago", correctLetter: "A", keywords: [], imageUrl: "", active: "SI" },
+
+      // SPEAKING (Levels 1-10: GUIDED_50 -> GUIDED_75 -> GUIDED_100 -> OPEN_AUTO)
+      { id: "S01", skill: "speaking", level: 1, cefr: "A1", audience: "Todos", character: "Dogito", grammar: "Verb to be (Introduction)", instruction: "Lee en voz alta la frase de presentación:", content: "Hello! I am ready to practice English today.", question: "Detecta palabras clave básicas (~50%)", optA: "GUIDED_50", optB: "50", optC: "", correctLetter: "A", keywords: ["hello", "ready", "english"], imageUrl: "", active: "SI" },
+      { id: "S07", skill: "speaking", level: 2, cefr: "A1", audience: "Todos", character: "Dogito", grammar: "Can for Ability", instruction: "Lee en voz alta lo que puedes hacer:", content: "I can read, I can listen, and I can speak English.", question: "Detecta las acciones principales", optA: "GUIDED_50", optB: "50", optC: "", correctLetter: "A", keywords: ["read", "listen", "speak"], imageUrl: "", active: "SI" },
+      { id: "S13", skill: "speaking", level: 3, cefr: "A2", audience: "Todos", character: "Mooney", grammar: "Past Simple (Yesterday)", instruction: "Pronuncia al menos el 75% de la oración en pasado:", content: "Yesterday I visited the museum and saw a blue backpack.", question: "Escáner de precisión intermedia (75%)", optA: "GUIDED_75", optB: "75", optC: "", correctLetter: "A", keywords: ["yesterday", "visited", "museum", "saw", "blue", "backpack"], imageUrl: "", active: "SI" },
+      { id: "S19", skill: "speaking", level: 4, cefr: "A2", audience: "Todos", character: "Mooney", grammar: "Future with Going to", instruction: "Pronuncia al menos el 75% de tu plan futuro:", content: "Tomorrow morning I am going to check the train station at six.", question: "Escáner de precisión intermedia (75%)", optA: "GUIDED_75", optB: "75", optC: "", correctLetter: "A", keywords: ["tomorrow", "morning", "going", "check", "train", "station"], imageUrl: "", active: "SI" },
+      { id: "S25", skill: "speaking", level: 5, cefr: "A2+", audience: "Todos", character: "Mooney", grammar: "Past Continuous + While (100% Match)", instruction: "Reto de Precisión Total: Pronuncia TODAS las palabras de la oración (100%):", content: "While I was walking past the park, I found a silver key.", question: "Cada palabra debe iluminarse en verde (100%)", optA: "GUIDED_100", optB: "100", optC: "", correctLetter: "A", keywords: ["while", "walking", "past", "park", "found", "silver", "key"], imageUrl: "", active: "SI" },
+      { id: "S31", skill: "speaking", level: 6, cefr: "A2+", audience: "Todos", character: "Mooney", grammar: "Present Perfect (100% Match)", instruction: "Reto de Precisión Total: Pronuncia TODA la oración sin omitir palabras (100%):", content: "She has already finished the report, but she hasn't sent it yet.", question: "Cada palabra debe iluminarse en verde (100%)", optA: "GUIDED_100", optB: "100", optC: "", correctLetter: "A", keywords: ["already", "finished", "report", "sent", "yet"], imageUrl: "", active: "SI" },
+      { id: "S37", skill: "speaking", level: 7, cefr: "B1", audience: "Todos", character: "Kingly", grammar: "Speaking Libre: Past Experience", instruction: "Responde libremente en inglés (mínimo 12 palabras) usando Past Simple:", content: "What did you do last weekend and who did you spend time with?", question: "Ejemplo: Last weekend, I went to the park with my family and we ate lunch together.", optA: "OPEN_AUTO", optB: "12", optC: "Past Simple", correctLetter: "A", keywords: ["went", "played", "watched", "ate", "visited", "stayed", "because", "and"], imageUrl: "", active: "SI" },
+      { id: "S43", skill: "speaking", level: 8, cefr: "B1", audience: "Jovenes_Adultos", character: "Kingly", grammar: "Speaking Libre: Future Plans & First Conditional", instruction: "Responde libremente en inglés (mínimo 14 palabras) usando going to / will / if:", content: "What are your goals for next year, and what will you do if you face a difficult challenge?", question: "Ejemplo: Next year I am going to improve my English. If I face a challenge, I will practice more.", optA: "OPEN_AUTO", optB: "14", optC: "First Conditional", correctLetter: "A", keywords: ["going", "will", "if", "because", "practice", "study", "work"], imageUrl: "", active: "SI" },
+      { id: "S49", skill: "speaking", level: 9, cefr: "B2", audience: "Jovenes_Adultos", character: "Kingly", grammar: "Speaking Libre: Hypothetical Situations (2nd Conditional)", instruction: "Argumenta tu respuesta en inglés (mínimo 16 palabras) usando Second Conditional (If + past, would):", content: "If you could change one thing about how people work or study today, what would you change and why?", question: "Ejemplo: If I could change one thing, I would allow flexible schedules because people would be more productive.", optA: "OPEN_AUTO", optB: "16", optC: "Second Conditional", correctLetter: "A", keywords: ["if", "would", "could", "because", "however", "although", "more"], imageUrl: "", active: "SI" },
+      { id: "S55", skill: "speaking", level: 10, cefr: "B2", audience: "Adultos_B2", character: "Kingly", grammar: "Speaking Ejecutivo B2: Critical Analysis & Connectors", instruction: "Expresa una postura estructurada en inglés (mínimo 18 palabras) usando conectores de contraste:", content: "Do you think artificial intelligence will create more opportunities than risks in modern workplaces? Explain your view.", question: "Ejemplo: Although AI automates routine tasks, I believe it will create new roles if companies invest in training.", optA: "OPEN_AUTO", optB: "18", optC: "Contrast & Conditionals", correctLetter: "A", keywords: ["although", "however", "despite", "will", "would", "if", "because", "therefore"], imageUrl: "", active: "SI" }
+    ];
+
+    /**
+     * ============================================================================
+     * STAGE & LEVEL HELPERS (10 LEVELS: A1 -> A2 -> A2+ -> B1 -> B2)
+     * ============================================================================
+     */
+    function getLevelConfig(levelNum, ageMode = "teens") {
+      const lvl = Number(levelNum) || 1;
+      const isAdult = ageMode === "adults";
+
+      if (lvl <= 2) {
+        return {
+          stageKey: "a1",
+          cefr: "A1",
+          stageLabel: isAdult ? "A1 Foundations" : "A1 Explorers (Dogito)",
+          emoji: isAdult ? "📘" : "🐶",
+          points: 10,
+          readingTime: 65,
+          pillClass: "bg-emerald-500/15 text-emerald-300 border-emerald-500/35",
+          bodyClass: "stage-a1"
+        };
+      }
+      if (lvl <= 4) {
+        return {
+          stageKey: "a2",
+          cefr: "A2",
+          stageLabel: isAdult ? "A2 Elementary" : "A2 Detectives (Mooney)",
+          emoji: isAdult ? "📗" : "🐱",
+          points: 12,
+          readingTime: 55,
+          pillClass: "bg-cyan-500/15 text-cyan-300 border-cyan-500/35",
+          bodyClass: "stage-a2"
+        };
+      }
+      if (lvl <= 6) {
+        return {
+          stageKey: "a2plus",
+          cefr: "A2+",
+          stageLabel: isAdult ? "A2+ Pre-Intermediate" : "A2+ Investigators (Mooney)",
+          emoji: isAdult ? "📙" : "🔍",
+          points: 15,
+          readingTime: 48,
+          pillClass: "bg-sky-500/15 text-sky-300 border-sky-500/35",
+          bodyClass: "stage-a2"
+        };
+      }
+      if (lvl <= 8) {
+        return {
+          stageKey: "b1",
+          cefr: "B1",
+          stageLabel: isAdult ? "B1 Intermediate" : "B1 Leaders (Kingly)",
+          emoji: isAdult ? "📕" : "🦁",
+          points: 18,
+          readingTime: 42,
+          pillClass: "bg-amber-500/15 text-amber-300 border-amber-500/35",
+          bodyClass: "stage-b1"
+        };
+      }
+      return {
+        stageKey: "b2",
+        cefr: "B2",
+        stageLabel: isAdult ? "B2 Upper-Intermediate" : "B2 Pathfinders (Kingly)",
+        emoji: isAdult ? "🏛️" : "👑",
+        points: 22,
+        readingTime: 38,
+        pillClass: "bg-purple-500/15 text-purple-300 border-purple-500/35",
+        bodyClass: "stage-b2"
+      };
+    }
+
+    /**
+     * ============================================================================
+     * APPLICATION STATE
+     * ============================================================================
+     */
+    const state = {
+      taskBank: [...FALLBACK_BANK],
+      isSyncedWithSheet: false,
+      agentName: "Student",
+      ageMode: "kids", // 'kids' | 'teens' | 'adults'
+      ageGroupLabel: "Niños (8–10 años)",
+      mode: "full", // 'full' | 'reading' | 'listening' | 'speaking'
+      queue: [],
+      currentIndex: 0,
+      score: 0,
+      maxPossibleScore: 0,
+      bonusPoints: 0,
+      combo: 0,
+      lives: 3,
+      timerSeconds: 60,
+      timerInterval: null,
+      taskAnswered: false,
+
+      // Listening
+      listenCount: 0,
+      speechRate: 0.9,
+
+      // Speaking Auto-Graded Engine
+      recognition: null,
+      isListeningMic: false,
+      recognizedWords: new Set(),
+      latestTranscript: "",
+      targetWordsList: [],
+
+      // Results array
+      results: [] // { id, level, stageKey, skill, earnedPct, earnedPts, maxPts }
+    };
+
+    /**
+     * ============================================================================
+     * INITIALIZATION & AGE-ADAPTIVE UI RENDERER
+     * ============================================================================
+     */
+    window.onload = function () {
+      loadSavedProfile();
+      applyAgeModeTheme();
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.getVoices();
+      }
+      syncFromGoogleSheet(false);
+    };
+
+    function applyAgeModeTheme() {
+      const selectEl = document.getElementById("age-group-select");
+      const ageMode = selectEl ? selectEl.value : "kids";
+      state.ageMode = ageMode;
+
+      const labelsMap = {
+        kids: "Niños (8–10 años)",
+        teens: "Jóvenes (11–16 años)",
+        adults: "Adultos (+17 años)"
+      };
+      state.ageGroupLabel = labelsMap[ageMode] || "Jóvenes (11–16 años)";
+
+      try {
+        localStorage.setItem("edukinglish_age_mode", ageMode);
+      } catch (e) {}
+
+      // Toggle Adult Executive CSS mode
+      if (ageMode === "adults") {
+        document.body.classList.add("mode-adult");
+        document.getElementById("header-brand-pill").textContent = "Edukinglish Global • B2 Pathfinders";
+        document.getElementById("header-main-title").textContent = "English Proficiency Assessment (A1 → B2)";
+        document.getElementById("header-subtitle").textContent = "Evaluación Adaptativa Progresiva • Reading, Listening & AI-Graded Speaking";
+      } else {
+        document.body.classList.remove("mode-adult");
+        document.getElementById("header-brand-pill").textContent = "Edukinglish Academy";
+        document.getElementById("header-main-title").textContent = "Edukinglish Trials: A1 → B2 Quest";
+        document.getElementById("header-subtitle").textContent = "180 Retos Aleatorios • Dogito (A1) → Mooney (A2/A2+) → Kingly (B1/B2)";
+      }
+
+      // Render Age-Specific Welcome Banner
+      const welcomeArea = document.getElementById("hub-welcome-area");
+      if (ageMode === "adults") {
+        welcomeArea.innerHTML = `
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 border border-indigo-400/40 flex items-center justify-center shrink-0 text-2xl">
+              🌐
+            </div>
+            <div>
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-300 bg-indigo-500/10 border border-indigo-500/25 px-2.5 py-0.5 rounded-full">
+                Modalidad Ejecutiva & Universitaria (+17 años)
+              </span>
+              <h2 class="text-xl sm:text-2xl font-bold text-white leading-snug mt-1">
+                Diagnóstico y Práctica Progresiva A1 a B2
+              </h2>
+            </div>
+          </div>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Avanza gradualmente a través de <strong>10 niveles calibrados al Marco Común Europeo (MCER)</strong> con escenarios profesionales, viajes y análisis crítico. Cada sesión selecciona ejercicios inéditos de nuestro banco de 180 reactivos y califica tu <em>Speaking</em> al instante.
+          </p>
+        `;
+      } else if (ageMode === "kids") {
+        welcomeArea.innerHTML = `
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center shrink-0 text-2xl">
+              🐶
+            </div>
+            <div>
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-300 bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-0.5 rounded-full">
+                Modo Exploradores (8–10 años) • Audio Pausado
+              </span>
+              <h2 class="text-xl sm:text-2xl font-bold text-white leading-snug mt-1">
+                ¡Aprende y Juega con Dogito, Mooney y Kingly!
+              </h2>
+            </div>
+          </div>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Comienza con retos súper amigables y visuales junto a <strong>Dogito</strong>, gana estrellas en cada nivel y sube poco a poco hasta convertirte en un campeón de inglés. ¡Cada vez que juegas aparecen retos diferentes!
+          </p>
+        `;
+      } else {
+        welcomeArea.innerHTML = `
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 border border-cyan-400/40 flex items-center justify-center shrink-0 text-2xl">
+              🐱
+            </div>
+            <div>
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-300 bg-cyan-500/10 border border-cyan-500/25 px-2.5 py-0.5 rounded-full">
+                Modo Detectives & Leaders (11–16 años)
+              </span>
+              <h2 class="text-xl sm:text-2xl font-bold text-white leading-snug mt-1">
+                ¡Supera los 10 Niveles de A1 hasta B2!
+              </h2>
+            </div>
+          </div>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Pon a prueba tu lectura, oído y pronunciación con multiplicadores de racha, escáner de voz al <strong>100% de precisión</strong> y retos aleatorios nuevos en cada partida.
+          </p>
+        `;
+      }
+
+      // Render 4-Stage Roadmap Cards tailored to Age Mode
+      const roadmapGrid = document.getElementById("roadmap-cards-grid");
+      const stages = ageMode === "adults"
+        ? [
+            { title: "Niveles 1–2 • A1", sub: "Foundations", desc: "Presente simple, rutinas, horarios, información personal y vocabulario esencial.", border: "border-emerald-500/35", badge: "bg-emerald-500/15 text-emerald-300" },
+            { title: "Niveles 3–6 • A2 / A2+", sub: "Pre-Intermediate", desc: "Pasado simple/continuo, planes futuros (going to/will), comparativos y Present Perfect.", border: "border-cyan-500/35", badge: "bg-cyan-500/15 text-cyan-300" },
+            { title: "Niveles 7–8 • B1", sub: "Intermediate", desc: "Modales de obligación/consejo, First Conditional, phrasal verbs y fluidez narrativa.", border: "border-amber-500/35", badge: "bg-amber-500/15 text-amber-300" },
+            { title: "Niveles 9–10 • B2", sub: "Upper-Intermediate", desc: "2.º y 3.er condicional, voz pasiva, reported speech y argumentación ejecutiva.", border: "border-purple-500/40", badge: "bg-purple-500/15 text-purple-300" }
+          ]
+        : [
+            { title: "🐶 Niveles 1–2 • A1", sub: "Dogito Explorers", desc: "Colores, escuela, verbo to be, can/can't y rutinas diarias con pistas visuales.", border: "border-emerald-500/35", badge: "bg-emerald-500/15 text-emerald-300" },
+            { title: "🐱 Niveles 3–6 • A2/A2+", sub: "Mooney Detectives", desc: "Pasado simple, pasado continuo (while), going to, comparativos y already/yet.", border: "border-cyan-500/35", badge: "bg-cyan-500/15 text-cyan-300" },
+            { title: "🦁 Niveles 7–8 • B1", sub: "Kingly Leaders", desc: "Preposiciones de ruta, modales (mustn't/should), phrasal verbs y 1st Conditional.", border: "border-amber-500/35", badge: "bg-amber-500/15 text-amber-300" },
+            { title: "👑 Niveles 9–10 • B2", sub: "Master Pathfinders", desc: "Condicionales avanzados, voz pasiva y respuestas orales argumentadas.", border: "border-purple-500/40", badge: "bg-purple-500/15 text-purple-300" }
+          ];
+
+      roadmapGrid.innerHTML = stages.map(st => `
+        <div class="bg-slate-900/85 p-3.5 rounded-xl border ${st.border}">
+          <div class="flex items-center justify-between gap-1 mb-1">
+            <span class="font-bold text-white text-xs">${st.title}</span>
+            <span class="font-mono-code text-[10px] px-1.5 py-0.5 rounded ${st.badge}">${st.sub}</span>
+          </div>
+          <p class="text-slate-300 text-[11px] leading-relaxed">${st.desc}</p>
+        </div>
+      `).join("");
+    }
+
+    function loadSavedProfile() {
+      try {
+        const savedName = localStorage.getItem("edukinglish_student_name");
+        const savedAgeMode = localStorage.getItem("edukinglish_age_mode");
+        const bestFull = localStorage.getItem("edukinglish_best_full");
+        const attempts = localStorage.getItem("edukinglish_attempts") || "0";
+        const streak = localStorage.getItem("edukinglish_streak") || "0";
+        const savedScriptUrl = localStorage.getItem("edukinglish_apps_script_url");
+
+        if (savedName) document.getElementById("agent-name-input").value = savedName;
+        if (savedAgeMode) document.getElementById("age-group-select").value = savedAgeMode;
+        if (bestFull) document.getElementById("best-full-score").textContent = bestFull + "%";
+        document.getElementById("total-attempts").textContent = attempts;
+
+        if (savedScriptUrl) {
+          APPS_SCRIPT_URL = savedScriptUrl;
+          document.getElementById("apps-script-input").value = savedScriptUrl;
+        }
+
+        if (parseInt(streak, 10) > 0) {
+          const streakBadge = document.getElementById("header-streak-badge");
+          streakBadge.textContent = `🔥 Racha: ${streak}`;
+          streakBadge.classList.remove("hidden");
+        }
+      } catch (e) {
+        console.warn("LocalStorage unavailable:", e);
+      }
+    }
+
+    /**
+     * ============================================================================
+     * GOOGLE SHEETS LIVE FETCH (17 COLUMNS: ID ... Activo)
+     * ============================================================================
+     */
+    async function syncFromGoogleSheet(manualTrigger = false) {
+      const syncBadge = document.getElementById("sheet-sync-badge");
+      syncBadge.textContent = "⏳ Sincronizando Sheet...";
+      syncBadge.className = "text-[11px] font-mono-code px-2 py-0.5 rounded-md bg-slate-800 text-cyan-300 border border-cyan-500/30";
+
+      try {
+        const response = await fetch(GVIZ_ENDPOINT);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const rawText = await response.text();
+
+        const jsonStart = rawText.indexOf("{");
+        const jsonEnd = rawText.lastIndexOf("}");
+        if (jsonStart === -1 || jsonEnd === -1) throw new Error("Formato GViz inválido");
+
+        const parsed = JSON.parse(rawText.substring(jsonStart, jsonEnd + 1));
+        const rows = parsed?.table?.rows || [];
+        const liveTasks = [];
+
+        rows.forEach((row) => {
+          const cells = row.c || [];
+          const val = (idx) => (cells[idx] && cells[idx].v !== null && cells[idx].v !== undefined) ? String(cells[idx].v).trim() : "";
+
+          const id = val(0);
+          const rawSkill = val(1).toLowerCase();
+          const level = parseInt(val(2), 10) || 1;
+          const cefr = val(3) || "A1";
+          const audience = val(4) || "Todos";
+          const character = val(5) || "Dogito";
+          const grammar = val(6) || "";
+          const instruction = val(7) || "";
+          const content = val(8) || "";
+          const question = val(9) || "";
+          const optA = val(10);
+          const optB = val(11);
+          const optC = val(12);
+          const correctLetter = (val(13) || "A").toUpperCase();
+          const kwRaw = val(14);
+          const imageUrl = val(15);
+          const active = (val(16) || "SI").toUpperCase();
+
+          if (!id || id === "ID" || active !== "SI") return;
+          if (!["reading", "listening", "speaking"].includes(rawSkill)) return;
+
+          const keywords = kwRaw
+            ? kwRaw.split(",").map(k => k.trim().toLowerCase()).filter(Boolean)
+            : [];
+
+          liveTasks.push({
+            id,
+            skill: rawSkill,
+            level,
+            cefr,
+            audience,
+            character,
+            grammar,
+            instruction,
+            content,
+            question,
+            optA,
+            optB,
+            optC,
+            correctLetter,
+            keywords,
+            imageUrl,
+            active
+          });
+        });
+
+        if (liveTasks.length > 0) {
+          state.taskBank = liveTasks;
+          state.isSyncedWithSheet = true;
+          syncBadge.textContent = `🟢 Sheet Activo (${liveTasks.length} retos)`;
+          syncBadge.className = "text-[11px] font-mono-code px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/35";
+          if (manualTrigger) {
+            showToast(`¡Sincronizado! ${liveTasks.length} reactivos cargados desde Google Sheets.`, "success");
+          }
+        } else {
+          throw new Error("No se encontraron filas activas");
+        }
+      } catch (err) {
+        console.warn("Using embedded fallback bank:", err.message);
+        state.taskBank = [...FALLBACK_BANK];
+        state.isSyncedWithSheet = false;
+        syncBadge.textContent = "🟡 Modo Local (Respaldo)";
+        syncBadge.className = "text-[11px] font-mono-code px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/35";
+        if (manualTrigger) {
+          showToast("No se pudo conectar al Sheet en vivo (verifica acceso público). Usando banco local.", "warning");
+        }
+      }
+    }
+
+    function resetSeenHistory() {
+      try {
+        localStorage.removeItem("edukinglish_seen_ids");
+      } catch (e) {}
+      showToast("Historial de ejercicios vistos reiniciado.", "success");
+    }
+
+    function sendResultsToSheets(payload) {
+      if (!APPS_SCRIPT_URL || !APPS_SCRIPT_URL.startsWith("http")) return;
+      fetch(APPS_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      })
+        .then(() => showToast("Resultados guardados en Resultados_Alumnos.", "success"))
+        .catch(err => console.warn("Sheets POST error:", err));
+    }
+
+    function toggleSettingsModal(show) {
+      const modal = document.getElementById("settings-modal");
+      if (show) modal.classList.remove("hidden");
+      else modal.classList.add("hidden");
+    }
+
+    function saveTeacherSettings() {
+      const urlVal = document.getElementById("apps-script-input").value.trim();
+      APPS_SCRIPT_URL = urlVal;
+      try {
+        localStorage.setItem("edukinglish_apps_script_url", urlVal);
+      } catch (e) {}
+      toggleSettingsModal(false);
+      showToast("Configuración guardada.", "success");
+    }
+
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      const colors = {
+        info: "bg-slate-800 border-cyan-400/50 text-cyan-200",
+        success: "bg-emerald-950/95 border-emerald-400/60 text-emerald-200",
+        warning: "bg-amber-950/95 border-amber-400/60 text-amber-200",
+        error: "bg-rose-950/95 border-rose-400/60 text-rose-200"
+      };
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-xl text-xs font-semibold flex items-center justify-between gap-2 fade-in ${colors[type] || colors.info}`;
+      toast.innerHTML = `<span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transition = "opacity 0.3s ease";
+        setTimeout(() => toast.remove(), 300);
+      }, 3400);
+    }
+
+    /**
+     * ============================================================================
+     * NON-REPEATING RANDOM PROGRESSIVE QUEUE BUILDER (LEVELS 1 -> 10)
+     * ============================================================================
+     */
+    function getSeenIds() {
+      try {
+        const raw = localStorage.getItem("edukinglish_seen_ids");
+        return raw ? new Set(JSON.parse(raw)) : new Set();
+      } catch (e) {
+        return new Set();
+      }
+    }
+
+    function saveSeenIds(seenSet) {
+      try {
+        // Keep history capped at 150 IDs so cycles refresh naturally
+        const arr = Array.from(seenSet).slice(-150);
+        localStorage.setItem("edukinglish_seen_ids", JSON.stringify(arr));
+      } catch (e) {}
+    }
+
+    function pickRandomProgressiveTasks(skillName, ageMode, seenSet) {
+      const selected = [];
+
+      for (let lvl = 1; lvl <= 10; lvl++) {
+        // Filter pool for this skill & level
+        let pool = state.taskBank.filter(t => t.skill === skillName && t.level === lvl);
+        if (pool.length === 0) continue;
+
+        // Age-appropriate audience filtering
+        if (ageMode === "kids" || ageMode === "teens") {
+          const nonAdultPool = pool.filter(t => t.audience !== "Adultos_B2");
+          if (nonAdultPool.length > 0) pool = nonAdultPool;
+        } else if (ageMode === "adults") {
+          const adultPreferred = pool.filter(t => t.audience === "Adultos_B2" || t.audience === "Jovenes_Adultos");
+          if (adultPreferred.length > 0) pool = adultPreferred;
+        }
+
+        // Prioritize unseen variants first
+        let unseenPool = pool.filter(t => !seenSet.has(t.id));
+        if (unseenPool.length === 0) {
+          // All variants at this level were seen; clear them from seenSet so a fresh rotation starts
+          pool.forEach(t => seenSet.delete(t.id));
+          unseenPool = pool;
+        }
+
+        const chosen = unseenPool[Math.floor(Math.random() * unseenPool.length)];
+        seenSet.add(chosen.id);
+        selected.push(chosen);
+      }
+
+      return selected;
+    }
+
+    /**
+     * ============================================================================
+     * SESSION NAVIGATION & CONTROL
+     * ============================================================================
+     */
+    function startSession(mode) {
+      stopAllAudioAndTimers();
+
+      const rawName = document.getElementById("agent-name-input").value.trim();
+      applyAgeModeTheme();
+      state.agentName = rawName || (state.ageMode === "adults" ? "Candidate" : "Explorer");
+
+      try {
+        localStorage.setItem("edukinglish_student_name", state.agentName);
+      } catch (e) {}
+
+      state.mode = mode;
+      const seenSet = getSeenIds();
+
+      let orderedQueue = [];
+      if (mode === "full") {
+        ["reading", "listening", "speaking"].forEach(sk => {
+          orderedQueue = orderedQueue.concat(pickRandomProgressiveTasks(sk, state.ageMode, seenSet));
+        });
+      } else {
+        orderedQueue = pickRandomProgressiveTasks(mode, state.ageMode, seenSet);
+      }
+
+      saveSeenIds(seenSet);
+
+      if (orderedQueue.length === 0) {
+        showToast("No hay reactivos activos para esta selección.", "warning");
+        return;
+      }
+
+      state.queue = orderedQueue;
+      state.maxPossibleScore = orderedQueue.reduce((sum, t) => sum + getLevelConfig(t.level, state.ageMode).points, 0);
+      state.currentIndex = 0;
+      state.score = 0;
+      state.bonusPoints = 0;
+      state.combo = 0;
+      state.lives = 3;
+      state.results = [];
+
+      // Set default TTS speed based on age group
+      if (state.ageMode === "kids") state.speechRate = 0.82;
+      else if (state.ageMode === "teens") state.speechRate = 0.94;
+      else state.speechRate = 1.0;
+
+      document.getElementById("view-hub").classList.add("hidden");
+      document.getElementById("view-report").classList.add("hidden");
+      document.getElementById("view-arena").classList.remove("hidden");
+      document.getElementById("hud-panel").classList.remove("hidden");
+
+      document.getElementById("hud-agent-name").textContent = state.agentName;
+      updateHud();
+      renderCurrentTask();
+    }
+
+    function returnToHub() {
+      stopAllAudioAndTimers();
+      document.body.classList.remove("stage-a1", "stage-a2", "stage-b1", "stage-b2");
+      document.getElementById("view-arena").classList.add("hidden");
+      document.getElementById("view-report").classList.add("hidden");
+      document.getElementById("hud-panel").classList.add("hidden");
+      document.getElementById("view-hub").classList.remove("hidden");
+      loadSavedProfile();
+    }
+
+    function stopAllAudioAndTimers() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      if (state.recognition && state.isListeningMic) {
+        try { state.recognition.stop(); } catch (e) {}
+        state.isListeningMic = false;
+      }
+    }
+
+    function updateHud() {
+      document.getElementById("hud-progress").textContent = `${state.currentIndex + 1} / ${state.queue.length}`;
+      document.getElementById("hud-score").textContent = `${state.score + state.bonusPoints} pts`;
+
+      const comboPill = document.getElementById("arena-combo-pill");
+      if (state.combo >= 2) {
+        comboPill.textContent = `⚡ RACHA x${state.combo}`;
+        comboPill.classList.remove("hidden");
+      } else {
+        comboPill.classList.add("hidden");
+      }
+    }
+
+    /**
+     * ============================================================================
+     * RENDER 10-LEVEL PROGRESS LADDER
+     * ============================================================================
+     */
+    function renderLevelLadder(currentLevel) {
+      const ladder = document.getElementById("level-ladder-bar");
+      const steps = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+      const isAdult = state.ageMode === "adults";
+
+      ladder.innerHTML = steps.map(lvl => {
+        const isCurrent = lvl === currentLevel;
+        const isPassed = lvl < currentLevel;
+        const cefrTag = lvl <= 2 ? "A1" : lvl <= 4 ? "A2" : lvl <= 6 ? "A2+" : lvl <= 8 ? "B1" : "B2";
+        const stageIcon = isAdult
+          ? cefrTag
+          : (lvl <= 2 ? "🐶" : lvl <= 6 ? "🐱" : lvl <= 8 ? "🦁" : "👑");
+
+        let stepStyle = "bg-slate-900/80 border-slate-800 text-slate-500";
+        if (isCurrent) {
+          stepStyle = "bg-amber-500/25 border-amber-400 text-white font-extrabold scale-105 shadow-sm";
+        } else if (isPassed) {
+          stepStyle = "bg-emerald-500/20 border-emerald-500/50 text-emerald-300";
+        }
+
+        return `
+          <div class="py-1.5 px-1 rounded-lg border text-center transition-all ${stepStyle}" title="Nivel ${lvl} (${cefrTag})">
+            <div class="text-[10px] font-mono-code leading-none">${isPassed ? "✓" : stageIcon}</div>
+            <div class="text-[11px] font-mono-code mt-0.5">${lvl}</div>
+          </div>
+        `;
+      }).join("");
+
+      const levelUpBadge = document.getElementById("level-up-announcement");
+      if (currentLevel > 1) {
+        levelUpBadge.classList.remove("hidden");
+        levelUpBadge.classList.remove("level-up-badge");
+        void levelUpBadge.offsetWidth;
+        levelUpBadge.classList.add("level-up-badge");
+      } else {
+        levelUpBadge.classList.add("hidden");
+      }
+    }
+
+    /**
+     * ============================================================================
+     * CHARACTER / EXECUTIVE SCENE VISUAL BLOCK
+     * ============================================================================
+     */
+    function buildSceneVisualHtml(task) {
+      const resolved = resolveCharacterImageUrl(task.imageUrl);
+      const fallbackPortrait = getSceneVisualPortrait(task, state.ageMode);
+
+      if (!resolved.primary || state.ageMode === "adults") {
+        return fallbackPortrait;
+      }
+
+      return `
+        <div class="relative rounded-2xl overflow-hidden border border-slate-700/80 bg-slate-900 flex items-center justify-center">
+          <img
+            src="${resolved.primary}"
+            data-secondary-src="${resolved.secondary}"
+            alt="${task.character} — ${task.id}"
+            class="w-full max-h-56 object-cover"
+            onerror="handleCharacterImageFallback(this)"
+          />
+          <div class="hidden w-full">${fallbackPortrait}</div>
+          <span class="absolute bottom-2 right-2 px-2.5 py-0.5 rounded-full bg-slate-950/80 border border-slate-700 text-[11px] font-bold text-amber-300">
+            ${task.character} • ${task.cefr}
+          </span>
+        </div>
+      `;
+    }
+
+    /**
+     * ============================================================================
+     * RENDER CURRENT TASK
+     * ============================================================================
+     */
+    function renderCurrentTask() {
+      stopAllAudioAndTimers();
+      state.taskAnswered = false;
+      state.listenCount = 0;
+      state.recognizedWords = new Set();
+      state.latestTranscript = "";
+      state.targetWordsList = [];
+
+      const task = state.queue[state.currentIndex];
+      const lvlCfg = getLevelConfig(task.level, state.ageMode);
+
+      document.body.classList.remove("stage-a1", "stage-a2", "stage-b1", "stage-b2");
+      document.body.classList.add(lvlCfg.bodyClass);
+
+      updateHud();
+      document.getElementById("arena-feedback-box").classList.add("hidden");
+
+      const skillBadge = document.getElementById("arena-skill-badge");
+      const skillStyles = {
+        reading: { label: "📖 READING", cls: "bg-cyan-500/15 text-cyan-300 border-cyan-500/30" },
+        listening: { label: "🎧 LISTENING", cls: "bg-amber-500/15 text-amber-300 border-amber-500/30" },
+        speaking: { label: "🎙️ SPEAKING (AUTO-EVAL)", cls: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30" }
+      };
+      skillBadge.textContent = skillStyles[task.skill].label;
+      skillBadge.className = `px-3 py-1 rounded-lg text-xs font-mono-code font-bold uppercase border ${skillStyles[task.skill].cls}`;
+
+      const levelPill = document.getElementById("arena-level-pill");
+      levelPill.textContent = `${lvlCfg.emoji} Nivel ${task.level} / 10 • ${task.cefr} • ${lvlCfg.points} pts`;
+      levelPill.className = `px-3 py-1 rounded-lg text-xs font-bold border ${lvlCfg.pillClass}`;
+
+      renderLevelLadder(task.level);
+
+      const livesBox = document.getElementById("arena-lives-box");
+      const timerBox = document.getElementById("arena-timer-box");
+
+      if (task.skill === "reading") {
+        livesBox.classList.remove("hidden");
+        renderLivesIcons();
+        timerBox.classList.remove("hidden");
+        startSpeedTimer(lvlCfg.readingTime);
+      } else {
+        livesBox.classList.add("hidden");
+        timerBox.classList.add("hidden");
+      }
+
+      const container = document.getElementById("arena-task-card");
+
+      if (task.skill === "reading") {
+        renderReadingTask(container, task, lvlCfg);
+      } else if (task.skill === "listening") {
+        renderListeningTask(container, task, lvlCfg);
+      } else if (task.skill === "speaking") {
+        const speakingMode = (task.optA || "").toUpperCase();
+        if (speakingMode === "OPEN_AUTO" || task.level >= 7) {
+          renderSpeakingOpenAutoTask(container, task, lvlCfg);
+        } else {
+          renderSpeakingGuidedTask(container, task, lvlCfg);
+        }
+      }
+    }
+
+    function renderLivesIcons() {
+      const icons = "🔍".repeat(Math.max(0, state.lives)) + "✖️".repeat(Math.max(0, 3 - state.lives));
+      document.getElementById("arena-lives-icons").textContent = icons;
+    }
+
+    function startSpeedTimer(initialSeconds) {
+      state.timerSeconds = initialSeconds;
+      const timerVal = document.getElementById("arena-timer-val");
+      timerVal.textContent = `${initialSeconds}s`;
+      timerVal.className = "text-xs font-mono-code font-bold text-emerald-400";
+
+      state.timerInterval = setInterval(() => {
+        state.timerSeconds--;
+        timerVal.textContent = `${Math.max(0, state.timerSeconds)}s`;
+        if (state.timerSeconds <= 15) {
+          timerVal.className = "text-xs font-mono-code font-bold text-amber-400";
+        }
+        if (state.timerSeconds <= 0) {
+          clearInterval(state.timerInterval);
+          timerVal.textContent = "0s";
+          timerVal.className = "text-xs font-mono-code font-bold text-slate-500";
+        }
+      }, 1000);
+    }
+
+    /**
+     * Build shuffled options array while remembering which one was the true answer
+     */
+    function buildShuffledOptions(task) {
+      const rawOpts = [
+        { letter: "A", text: task.optA },
+        { letter: "B", text: task.optB },
+        { letter: "C", text: task.optC }
+      ].filter(o => o.text && o.text.trim().length > 0);
+
+      // Fisher-Yates shuffle so A isn't always first
+      for (let i = rawOpts.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [rawOpts[i], rawOpts[j]] = [rawOpts[j], rawOpts[i]];
+      }
+
+      return rawOpts.map((item, idx) => ({
+        displayLetter: String.fromCharCode(65 + idx),
+        text: item.text,
+        isCorrect: item.letter === (task.correctLetter || "A")
+      }));
+    }
+
+    /* -------------------- 1. READING TASK UI -------------------- */
+    function renderReadingTask(container, task, lvlCfg) {
+      const sceneVisual = buildSceneVisualHtml(task);
+      const shuffledOptions = buildShuffledOptions(task);
+      window.__currentOptions = shuffledOptions;
+
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-mono-code text-slate-400">${task.id} • ${task.instruction}</span>
+              <h3 class="text-lg sm:text-xl font-bold text-white mt-0.5">${task.grammar}</h3>
+            </div>
+            <span class="text-xs font-mono-code px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-cyan-300">
+              +${lvlCfg.points} pts
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
+            <div class="md:col-span-4">
+              ${sceneVisual}
+            </div>
+            <div class="md:col-span-8 bg-slate-900/90 border border-slate-700/80 rounded-2xl p-4 sm:p-5 flex flex-col justify-center">
+              <div class="text-[10px] font-mono-code uppercase tracking-widest text-cyan-400 mb-2">
+                Texto • Nivel ${task.cefr}
+              </div>
+              <p class="text-base sm:text-lg text-slate-100 leading-relaxed font-medium">
+                ${task.content}
+              </p>
+            </div>
+          </div>
+
+          <div class="pt-1">
+            <p class="text-sm sm:text-base font-bold text-amber-300 mb-3">${task.question}</p>
+            <div class="grid grid-cols-1 gap-2.5" id="mc-options-list">
+              ${shuffledOptions.map((opt, idx) => `
+                <button
+                  onclick="submitMultipleChoice(${idx})"
+                  class="mc-opt-btn w-full text-left p-3.5 sm:p-4 rounded-xl bg-slate-800/90 hover:bg-slate-700/90 border border-slate-600/80 text-sm text-slate-100 font-medium transition flex items-center gap-3 cursor-pointer"
+                >
+                  <span class="w-7 h-7 rounded-lg bg-slate-900 border border-slate-600 flex items-center justify-center text-xs font-mono-code font-bold text-cyan-400 shrink-0">
+                    ${opt.displayLetter}
+                  </span>
+                  <span>${opt.text}</span>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* -------------------- 2. LISTENING TASK UI -------------------- */
+    function renderListeningTask(container, task, lvlCfg) {
+      const sceneVisual = buildSceneVisualHtml(task);
+      const shuffledOptions = buildShuffledOptions(task);
+      window.__currentOptions = shuffledOptions;
+
+      container.innerHTML = `
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-mono-code text-slate-400">${task.id} • ${task.instruction}</span>
+              <h3 class="text-lg sm:text-xl font-bold text-white mt-0.5">${task.grammar}</h3>
+            </div>
+            <span id="listen-counter-badge" class="px-3 py-1 rounded-full text-xs font-mono-code font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+              Escuchas Limpias: 2 / 2
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
+            <div class="md:col-span-4">
+              ${sceneVisual}
+            </div>
+
+            <!-- Audio Console -->
+            <div class="md:col-span-8 bg-slate-900/95 border border-slate-700 rounded-2xl p-5 flex flex-col items-center justify-center gap-4">
+              <div id="wiretap-visualizer" class="flex items-center justify-center gap-1.5 h-10">
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-center gap-3">
+                <button
+                  id="btn-play-wiretap"
+                  onclick="playWiretapAudio()"
+                  class="btn-detective px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center gap-2 cursor-pointer"
+                >
+                  <span>▶️ Reproducir Audio en Inglés</span>
+                </button>
+
+                <button
+                  id="btn-speed-toggle"
+                  onclick="toggleSpeechRate()"
+                  class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-mono-code font-bold text-cyan-300 cursor-pointer"
+                >
+                  Velocidad: ${state.speechRate < 0.9 ? "0.82x Pausado" : "1.0x Normal"}
+                </button>
+              </div>
+
+              <p class="text-[11px] text-slate-400 text-center">
+                Las primeras 2 escuchas son gratis. Una 3.ª repetición descuenta <strong>2 puntos bonus</strong>.
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <p class="text-sm sm:text-base font-bold text-amber-300 mb-3">${task.question}</p>
+            <div class="grid grid-cols-1 gap-2.5" id="mc-options-list">
+              ${shuffledOptions.map((opt, idx) => `
+                <button
+                  onclick="submitMultipleChoice(${idx})"
+                  class="mc-opt-btn w-full text-left p-3.5 sm:p-4 rounded-xl bg-slate-800/90 hover:bg-slate-700/90 border border-slate-600/80 text-sm text-slate-100 font-medium transition flex items-center gap-3 cursor-pointer"
+                >
+                  <span class="w-7 h-7 rounded-lg bg-slate-900 border border-slate-600 flex items-center justify-center text-xs font-mono-code font-bold text-amber-400 shrink-0">
+                    ${opt.displayLetter}
+                  </span>
+                  <span>${opt.text}</span>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleSpeechRate() {
+      state.speechRate = state.speechRate >= 0.9 ? 0.82 : 1.0;
+      const btn = document.getElementById("btn-speed-toggle");
+      if (btn) {
+        btn.textContent = `Velocidad: ${state.speechRate < 0.9 ? "0.82x Pausado" : "1.0x Normal"}`;
+      }
+      showToast(`Velocidad de audio: ${state.speechRate < 0.9 ? "0.82x Pausado" : "1.0x Normal"}`, "info");
+    }
+
+    function playWiretapAudio() {
+      const task = state.queue[state.currentIndex];
+      if (!("speechSynthesis" in window)) {
+        showToast("Tu navegador no soporta voz sintética. Mostrando texto de respaldo.", "warning");
+        revealAudioTranscriptFallback(task.content);
+        return;
+      }
+
+      if (window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+      }
+
+      state.listenCount++;
+      const badge = document.getElementById("listen-counter-badge");
+
+      if (state.listenCount <= 2) {
+        const left = 2 - state.listenCount;
+        badge.textContent = `Escuchas Limpias: ${left} / 2`;
+      } else {
+        state.bonusPoints = Math.max(0, state.bonusPoints - 2);
+        updateHud();
+        badge.textContent = `Repetición Extra (-2 pts bonus)`;
+        badge.className = "px-3 py-1 rounded-full text-xs font-mono-code font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40";
+        showToast("3.ª escucha usada: -2 puntos de bonificación.", "warning");
+      }
+
+      const utterance = new SpeechSynthesisUtterance(task.content);
+      utterance.lang = "en-US";
+      utterance.rate = state.speechRate;
+
+      const voices = window.speechSynthesis.getVoices();
+      const preferredVoice = voices.find(v => (v.lang === "en-US" || v.lang === "en-GB") && (v.name.includes("Google") || v.name.includes("Natural") || v.name.includes("Samantha") || v.name.includes("Daniel")))
+        || voices.find(v => v.lang.startsWith("en"));
+      if (preferredVoice) {
+        utterance.voice = preferredVoice;
+      }
+
+      const visualizer = document.getElementById("wiretap-visualizer");
+      utterance.onstart = () => visualizer && visualizer.classList.add("wave-active");
+      utterance.onend = () => visualizer && visualizer.classList.remove("wave-active");
+      utterance.onerror = () => {
+        visualizer && visualizer.classList.remove("wave-active");
+        revealAudioTranscriptFallback(task.content);
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function revealAudioTranscriptFallback(script) {
+      const card = document.getElementById("arena-task-card");
+      if (!document.getElementById("fallback-transcript")) {
+        const div = document.createElement("div");
+        div.id = "fallback-transcript";
+        div.className = "p-3.5 rounded-xl bg-slate-800 border border-amber-500/40 text-xs text-amber-200";
+        div.innerHTML = `<strong>Transcripción de respaldo:</strong> "${script}"`;
+        card.prepend(div);
+      }
+    }
+
+    /* -------------------- MULTIPLE CHOICE EVALUATION -------------------- */
+    function submitMultipleChoice(selectedIndex) {
+      if (state.taskAnswered) return;
+      state.taskAnswered = true;
+
+      if (state.timerInterval) clearInterval(state.timerInterval);
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+
+      const task = state.queue[state.currentIndex];
+      const lvlCfg = getLevelConfig(task.level, state.ageMode);
+      const opts = window.__currentOptions || [];
+      const chosenObj = opts[selectedIndex];
+      const isCorrect = Boolean(chosenObj && chosenObj.isCorrect);
+      const correctObj = opts.find(o => o.isCorrect);
+
+      const buttons = document.querySelectorAll(".mc-opt-btn");
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        btn.classList.remove("hover:bg-slate-700/90", "cursor-pointer");
+        if (opts[idx] && opts[idx].isCorrect) {
+          btn.classList.add("bg-emerald-500/20", "border-emerald-400", "text-emerald-200");
+        } else if (idx === selectedIndex && !isCorrect) {
+          btn.classList.add("bg-rose-500/20", "border-rose-400", "text-rose-200");
+        } else {
+          btn.classList.add("opacity-50");
+        }
+      });
+
+      let earnedPct = 0;
+      let earnedBase = 0;
+      let earnedSpeed = 0;
+
+      if (isCorrect) {
+        earnedPct = 100;
+        earnedBase = lvlCfg.points;
+        state.combo++;
+        const comboBonus = state.combo >= 2 ? 2 : 0;
+
+        if (task.skill === "reading" && state.timerSeconds > Math.floor(lvlCfg.readingTime * 0.5)) {
+          earnedSpeed = 3;
+        } else if (task.skill === "reading" && state.timerSeconds > 5) {
+          earnedSpeed = 1;
+        }
+
+        state.score += earnedBase;
+        state.bonusPoints += earnedSpeed + comboBonus;
+      } else {
+        state.combo = 0;
+        if (task.skill === "reading") {
+          state.lives = Math.max(0, state.lives - 1);
+          renderLivesIcons();
+          if (state.lives === 0) {
+            showToast("¡Tus 3 lupas se agrietaron! Lee con calma el siguiente reto.", "error");
+          }
+        }
+      }
+
+      state.results.push({
+        id: task.id,
+        level: task.level,
+        stageKey: lvlCfg.stageKey,
+        skill: task.skill,
+        earnedPct,
+        earnedPts: earnedBase,
+        maxPts: lvlCfg.points
+      });
+
+      updateHud();
+      showFeedbackPanel(
+        isCorrect,
+        isCorrect
+          ? `¡Correcto! (+${earnedBase} pts${earnedSpeed ? ` +${earnedSpeed} velocidad` : ""})`
+          : `Respuesta correcta: "${correctObj ? correctObj.text : ""}"`,
+        `Estructura evaluada: ${task.grammar} (${task.cefr}).`
+      );
+    }
+
+    /**
+     * ============================================================================
+     * 3A. SPEAKING GUIDED SCANNER (LEVELS 1-6: ESCALATES FROM 50% TO 100% OF WORDS)
+     * ============================================================================
+     */
+    function normalizeWord(w) {
+      return w.toLowerCase().replace(/[^a-z0-9']/g, "").trim();
+    }
+
+    function renderSpeakingGuidedTask(container, task, lvlCfg) {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const hasSpeechSupport = Boolean(SpeechRec);
+      const sceneVisual = buildSceneVisualHtml(task);
+
+      // Determine required threshold: Levels 1-2 (~50%), Levels 3-4 (75%), Levels 5-6 (100% full sentence)
+      const modeCode = (task.optA || "").toUpperCase();
+      let requiredPct = parseInt(task.optB, 10);
+      if (isNaN(requiredPct)) {
+        if (modeCode === "GUIDED_100" || task.level >= 5) requiredPct = 100;
+        else if (modeCode === "GUIDED_75" || task.level >= 3) requiredPct = 75;
+        else requiredPct = 50;
+      }
+
+      // Build individual word tokens from the full sentence so every single word lights up!
+      const rawSentenceWords = task.content.split(/\s+/).filter(Boolean);
+      const cleanSentenceWords = rawSentenceWords.map(w => normalizeWord(w)).filter(Boolean);
+      state.targetWordsList = cleanSentenceWords;
+
+      const badgeLabel = requiredPct === 100
+        ? "🎯 Reto 100% Oración Completa"
+        : `🎯 Meta: ${requiredPct}% de Palabras`;
+
+      container.innerHTML = `
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-mono-code text-slate-400">${task.id} • ${task.grammar}</span>
+              <h3 class="text-lg sm:text-xl font-bold text-white mt-0.5">${task.instruction}</h3>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-mono-code font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+              ${badgeLabel} • +${lvlCfg.points} pts
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
+            <div class="md:col-span-4">
+              ${sceneVisual}
+            </div>
+
+            <!-- Interactive Word-by-Word Sentence Scanner -->
+            <div class="md:col-span-8 bg-slate-900/95 border border-emerald-500/30 rounded-2xl p-4 sm:p-5 flex flex-col justify-between space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-[11px] font-mono-code uppercase tracking-wider text-emerald-400">
+                  Oración Objetivo (se ilumina palabra por palabra):
+                </span>
+                <button onclick="listenToModelPronunciation()" class="text-xs text-cyan-400 hover:text-cyan-300 underline cursor-pointer">
+                  🔊 Escuchar Pronunciación
+                </button>
+              </div>
+
+              <!-- Word Pills Container -->
+              <div id="sentence-word-tokens" class="flex flex-wrap gap-2 py-2">
+                ${rawSentenceWords.map((word, idx) => {
+                  const clean = normalizeWord(word);
+                  return `
+                    <span
+                      data-word="${clean}"
+                      data-idx="${idx}"
+                      class="word-token px-3 py-1.5 rounded-xl text-base sm:text-lg font-bold bg-slate-800/90 border border-slate-600 text-slate-200 transition-all duration-200"
+                    >
+                      ${word}
+                    </span>
+                  `;
+                }).join("")}
+              </div>
+
+              <!-- Live Accuracy Progress Bar -->
+              <div class="space-y-1">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="text-slate-400">Precisión detectada:</span>
+                  <span id="speaking-live-pct" class="font-mono-code font-bold text-emerald-400">0% / ${requiredPct}% meta</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-slate-950 overflow-hidden border border-slate-800">
+                  <div id="speaking-live-bar" class="h-full bg-emerald-400 transition-all duration-300" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Microphone Controls -->
+          ${hasSpeechSupport ? `
+            <div class="bg-slate-900/70 border border-slate-700 rounded-2xl p-4 flex flex-col items-center gap-3 text-center">
+              <button
+                id="btn-toggle-speech-rec"
+                onclick="toggleGuidedSpeechRecognition(${requiredPct})"
+                class="btn-detective px-6 py-3.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm flex items-center gap-2 cursor-pointer"
+              >
+                <span id="mic-btn-icon">🎙️</span>
+                <span id="mic-btn-label">Activar Micrófono y Leer</span>
+              </button>
+
+              <div class="w-full max-w-lg bg-slate-950/80 border border-slate-800 rounded-xl p-3 min-h-[48px] text-xs text-slate-300 italic" id="live-transcript-box">
+                Presiona el micrófono y lee toda la oración en voz alta.
+              </div>
+
+              <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+                <button
+                  onclick="finalizeGuidedSpeaking(${requiredPct})"
+                  class="btn-detective px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs cursor-pointer"
+                >
+                  ✅ Calificar Pronunciación
+                </button>
+                <button
+                  onclick="toggleManualSpeakingFallback()"
+                  class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-300 text-xs cursor-pointer"
+                >
+                  Sin micrófono / Modo Texto
+                </button>
+              </div>
+            </div>
+          ` : ""}
+
+          <!-- Fallback Input for iOS/Safari or Quiet Environments -->
+          <div id="manual-speaking-fallback-box" class="${hasSpeechSupport ? "hidden" : ""} bg-amber-500/10 border border-amber-500/30 rounded-2xl p-4 space-y-3">
+            <p class="text-xs text-amber-200">
+              <strong>Modo Alternativo (Sin micrófono / Safari):</strong> Escucha el modelo, repite la oración 2 veces en voz alta y escríbela aquí para verificar tu precisión:
+            </p>
+            <input
+              id="fallback-speaking-input"
+              type="text"
+              placeholder="Escribe la oración completa..."
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-600 text-sm text-white"
+            />
+            <button
+              onclick="finalizeFallbackGuidedSpeaking(${requiredPct})"
+              class="btn-detective px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs cursor-pointer"
+            >
+              ✅ Validar Oración
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleManualSpeakingFallback() {
+      const box = document.getElementById("manual-speaking-fallback-box");
+      if (box) box.classList.toggle("hidden");
+    }
+
+    function listenToModelPronunciation() {
+      const task = state.queue[state.currentIndex];
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(task.content);
+      u.lang = "en-US";
+      u.rate = state.speechRate;
+      window.speechSynthesis.speak(u);
+    }
+
+    function updateGuidedWordMatches(spokenText, requiredPct) {
+      const spokenTokens = spokenText
+        .toLowerCase()
+        .replace(/[^a-z0-9'\s]/g, "")
+        .split(/\s+/)
+        .filter(Boolean);
+
+      const spokenSet = new Set(spokenTokens);
+      let matchedTotal = 0;
+
+      document.querySelectorAll(".word-token").forEach(el => {
+        const targetW = el.getAttribute("data-word");
+        if (spokenSet.has(targetW)) {
+          state.recognizedWords.add(targetW);
+        }
+        if (state.recognizedWords.has(targetW)) {
+          matchedTotal++;
+          el.className = "word-token px-3 py-1.5 rounded-xl text-base sm:text-lg font-extrabold bg-emerald-500/25 border border-emerald-400 text-emerald-200 shadow-sm transition-all duration-200";
+        }
+      });
+
+      const totalTokens = Math.max(1, document.querySelectorAll(".word-token").length);
+      const currentPct = Math.round((matchedTotal / totalTokens) * 100);
+
+      const pctLabel = document.getElementById("speaking-live-pct");
+      const barEl = document.getElementById("speaking-live-bar");
+      if (pctLabel) pctLabel.textContent = `${currentPct}% / ${requiredPct}% meta`;
+      if (barEl) barEl.style.width = `${currentPct}%`;
+
+      return currentPct;
+    }
+
+    function toggleGuidedSpeechRecognition(requiredPct) {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) return;
+
+      const btn = document.getElementById("btn-toggle-speech-rec");
+      const label = document.getElementById("mic-btn-label");
+      const transcriptBox = document.getElementById("live-transcript-box");
+
+      if (state.isListeningMic && state.recognition) {
+        state.recognition.stop();
+        return;
+      }
+
+      const recognition = new SpeechRec();
+      recognition.lang = "en-US";
+      recognition.continuous = true;
+      recognition.interimResults = true;
+      state.recognition = recognition;
+
+      recognition.onstart = () => {
+        state.isListeningMic = true;
+        btn.classList.remove("bg-emerald-500", "hover:bg-emerald-400");
+        btn.classList.add("bg-rose-500", "text-white", "mic-recording");
+        label.textContent = "Escuchando... (Clic para Detener)";
+        transcriptBox.textContent = "Escuchando... lee la oración completa.";
+      };
+
+      recognition.onresult = (event) => {
+        let fullText = "";
+        for (let i = 0; i < event.results.length; i++) {
+          fullText += event.results[i][0].transcript + " ";
+        }
+        state.latestTranscript = fullText.trim();
+        transcriptBox.textContent = `Detectado: "${state.latestTranscript}"`;
+        updateGuidedWordMatches(state.latestTranscript, requiredPct);
+      };
+
+      recognition.onerror = (e) => {
+        showToast(`Aviso de micrófono: ${e.error}. Puedes usar "Sin micrófono / Modo Texto".`, "warning");
+      };
+
+      recognition.onend = () => {
+        state.isListeningMic = false;
+        if (btn) {
+          btn.classList.add("bg-emerald-500", "hover:bg-emerald-400");
+          btn.classList.remove("bg-rose-500", "text-white", "mic-recording");
+          label.textContent = "Volver a Hablar";
+        }
+      };
+
+      recognition.start();
+    }
+
+    function finalizeGuidedSpeaking(requiredPct) {
+      if (state.taskAnswered) return;
+      if (state.recognition && state.isListeningMic) {
+        try { state.recognition.stop(); } catch (e) {}
+      }
+
+      const totalTokens = Math.max(1, document.querySelectorAll(".word-token").length);
+      let matchedTotal = 0;
+      document.querySelectorAll(".word-token").forEach(el => {
+        if (state.recognizedWords.has(el.getAttribute("data-word"))) matchedTotal++;
+      });
+
+      if (matchedTotal === 0) {
+        showToast("Activa el micrófono y lee la oración (o usa Modo Texto).", "warning");
+        return;
+      }
+
+      state.taskAnswered = true;
+      const task = state.queue[state.currentIndex];
+      const lvlCfg = getLevelConfig(task.level, state.ageMode);
+      const rawPct = Math.round((matchedTotal / totalTokens) * 100);
+
+      // Score proportional to target threshold
+      const effectivePct = rawPct >= requiredPct
+        ? 100
+        : Math.round((rawPct / requiredPct) * 85);
+
+      const pts = Math.round((effectivePct / 100) * lvlCfg.points);
+      state.score += pts;
+      if (effectivePct >= 80) state.combo++;
+      else state.combo = 0;
+
+      state.results.push({
+        id: task.id,
+        level: task.level,
+        stageKey: lvlCfg.stageKey,
+        skill: task.skill,
+        earnedPct: effectivePct,
+        earnedPts: pts,
+        maxPts: lvlCfg.points
+      });
+
+      updateHud();
+      const passedTarget = rawPct >= requiredPct;
+      showFeedbackPanel(
+        passedTarget,
+        passedTarget
+          ? `¡Meta Superada! (${rawPct}% de la oración • +${pts}/${lvlCfg.points} pts)`
+          : `Detectado ${rawPct}% (Meta: ${requiredPct}% • +${pts}/${lvlCfg.points} pts)`,
+        `Palabras reconocidas: ${matchedTotal} de ${totalTokens}. Tema: ${task.grammar}.`
+      );
+    }
+
+    function finalizeFallbackGuidedSpeaking(requiredPct) {
+      if (state.taskAnswered) return;
+      const inputVal = (document.getElementById("fallback-speaking-input")?.value || "").trim();
+      if (inputVal.length < 4) {
+        showToast("Escribe la oración después de practicarla en voz alta.", "warning");
+        return;
+      }
+
+      const rawPct = updateGuidedWordMatches(inputVal, requiredPct);
+      state.taskAnswered = true;
+
+      const task = state.queue[state.currentIndex];
+      const lvlCfg = getLevelConfig(task.level, state.ageMode);
+      const effectivePct = rawPct >= requiredPct ? 100 : Math.max(60, rawPct);
+      const pts = Math.round((effectivePct / 100) * lvlCfg.points);
+
+      state.score += pts;
+      state.combo++;
+      state.results.push({
+        id: task.id,
+        level: task.level,
+        stageKey: lvlCfg.stageKey,
+        skill: task.skill,
+        earnedPct: effectivePct,
+        earnedPts: pts,
+        maxPts: lvlCfg.points
+      });
+
+      updateHud();
+      showFeedbackPanel(true, `Práctica Validada (${rawPct}% coincidencia • +${pts}/${lvlCfg.points} pts)`, `Tema: ${task.grammar}.`);
+    }
+
+    /**
+     * ============================================================================
+     * 3B. SPEAKING OPEN-ENDED AUTO-GRADER (LEVELS 7-10: AI RUBRIC ENGINE IN JS)
+     * Evaluates automatically without teacher manual audio review!
+     * ============================================================================
+     */
+    function renderSpeakingOpenAutoTask(container, task, lvlCfg) {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const hasSpeechSupport = Boolean(SpeechRec);
+      const sceneVisual = buildSceneVisualHtml(task);
+      const minWords = parseInt(task.optB, 10) || 12;
+      const targetConnectors = task.keywords.length > 0 ? task.keywords : ["because", "if", "will"];
+
+      container.innerHTML = `
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-mono-code text-slate-400">${task.id} • ${task.grammar}</span>
+              <h3 class="text-lg sm:text-xl font-bold text-white mt-0.5">${task.instruction}</h3>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-mono-code font-bold bg-purple-500/15 text-purple-300 border border-purple-500/30">
+              Evaluación Automática • +${lvlCfg.points} pts
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
+            <div class="md:col-span-4">
+              ${sceneVisual}
+            </div>
+
+            <!-- Open Prompt & Automatic Rubric Criteria -->
+            <div class="md:col-span-8 bg-slate-900/95 border border-amber-500/30 rounded-2xl p-4 sm:p-5 flex flex-col justify-between space-y-3">
+              <div>
+                <div class="text-[11px] font-mono-code uppercase tracking-wider text-amber-400 mb-1">
+                  Pregunta Abierta (${task.cefr}):
+                </div>
+                <p class="text-base sm:text-lg font-bold text-white leading-snug">${task.content}</p>
+                <p class="text-xs text-cyan-300 italic mt-2">${task.question}</p>
+              </div>
+
+              <!-- Live Rubric Indicators -->
+              <div class="pt-2 border-t border-slate-800 space-y-2">
+                <div class="text-[11px] font-semibold text-slate-400">
+                  Criterios de calificación automática (mínimo <strong>${minWords} palabras</strong> + conectores/estructuras):
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${targetConnectors.map(kw => `
+                    <span data-open-kw="${kw.toLowerCase()}" class="open-kw-pill px-2.5 py-0.5 rounded-md text-[11px] font-mono-code bg-slate-800 border border-slate-700 text-slate-300">
+                      ${kw}
+                    </span>
+                  `).join("")}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Voice Capture & Live Word Counter -->
+          <div class="bg-slate-900/75 border border-slate-700 rounded-2xl p-4 sm:p-5 space-y-3">
+            ${hasSpeechSupport ? `
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <button
+                  id="btn-open-mic"
+                  onclick="toggleOpenAutoSpeechRecognition(${minWords})"
+                  class="btn-detective px-5 py-3 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center gap-2 cursor-pointer"
+                >
+                  <span>🎙️</span>
+                  <span id="open-mic-label">Responder Hablando en Inglés</span>
+                </button>
+
+                <span id="open-word-counter" class="text-xs font-mono-code font-bold px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-slate-300">
+                  Palabras: 0 / ${minWords} mín.
+                </span>
+              </div>
+            ` : `
+              <div class="text-xs text-amber-300 font-semibold">
+                Tu navegador no soporta dictado directo; escribe tu respuesta en inglés abajo para evaluarla con la rúbrica automática:
+              </div>
+            `}
+
+            <!-- Editable Live Transcript Box (Allows voice OR typing/editing) -->
+            <div class="space-y-1">
+              <label for="open-response-textarea" class="block text-[11px] text-slate-400">
+                Transcripción en vivo (también puedes escribir o corregir si no tienes micrófono):
+              </label>
+              <textarea
+                id="open-response-textarea"
+                rows="3"
+                oninput="analyzeOpenResponseLive(${minWords})"
+                placeholder="Tu respuesta en inglés aparecerá aquí automáticamente mientras hablas..."
+                class="w-full p-3.5 rounded-xl bg-slate-950/90 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400"
+              ></textarea>
+            </div>
+
+            <div class="flex justify-end pt-1">
+              <button
+                onclick="gradeOpenSpeakingResponse(${minWords})"
+                class="btn-detective px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm cursor-pointer"
+              >
+                🤖 Calificar Respuesta Automáticamente
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function analyzeOpenResponseLive(minWords) {
+      const textarea = document.getElementById("open-response-textarea");
+      const counterEl = document.getElementById("open-word-counter");
+      if (!textarea) return;
+
+      const text = textarea.value.trim();
+      const words = text ? text.split(/\s+/).filter(Boolean) : [];
+      const cleanSet = new Set(words.map(w => normalizeWord(w)));
+
+      if (counterEl) {
+        counterEl.textContent = `Palabras: ${words.length} / ${minWords} mín.`;
+        counterEl.className = words.length >= minWords
+          ? "text-xs font-mono-code font-bold px-3 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-400/50 text-emerald-300"
+          : "text-xs font-mono-code font-bold px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-slate-300";
+      }
+
+      document.querySelectorAll(".open-kw-pill").forEach(pill => {
+        const kw = pill.getAttribute("data-open-kw");
+        if (cleanSet.has(kw)) {
+          pill.className = "open-kw-pill px-2.5 py-0.5 rounded-md text-[11px] font-mono-code bg-emerald-500/25 border border-emerald-400 text-emerald-200 font-bold";
+        } else {
+          pill.className = "open-kw-pill px-2.5 py-0.5 rounded-md text-[11px] font-mono-code bg-slate-800 border border-slate-700 text-slate-300";
+        }
+      });
+    }
+
+    function toggleOpenAutoSpeechRecognition(minWords) {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) return;
+
+      const btn = document.getElementById("btn-open-mic");
+      const label = document.getElementById("open-mic-label");
+      const textarea = document.getElementById("open-response-textarea");
+
+      if (state.isListeningMic && state.recognition) {
+        state.recognition.stop();
+        return;
+      }
+
+      const recognition = new SpeechRec();
+      recognition.lang = "en-US";
+      recognition.continuous = true;
+      recognition.interimResults = true;
+      state.recognition = recognition;
+
+      const existingText = textarea.value.trim();
+
+      recognition.onstart = () => {
+        state.isListeningMic = true;
+        btn.classList.remove("bg-emerald-500", "hover:bg-emerald-400");
+        btn.classList.add("bg-rose-500", "text-white", "mic-recording");
+        label.textContent = "Grabando Voz... (Clic para Pausar)";
+      };
+
+      recognition.onresult = (event) => {
+        let sessionTranscript = "";
+        for (let i = 0; i < event.results.length; i++) {
+          sessionTranscript += event.results[i][0].transcript + " ";
+        }
+        textarea.value = (existingText ? existingText + " " : "") + sessionTranscript.trim();
+        analyzeOpenResponseLive(minWords);
+      };
+
+      recognition.onerror = (e) => {
+        showToast(`Aviso de micrófono: ${e.error}. Puedes escribir tu respuesta en el cuadro.`, "warning");
+      };
+
+      recognition.onend = () => {
+        state.isListeningMic = false;
+        if (btn) {
+          btn.classList.add("bg-emerald-500", "hover:bg-emerald-400");
+          btn.classList.remove("bg-rose-500", "text-white", "mic-recording");
+          label.textContent = "Continuar Hablando";
+        }
+      };
+
+      recognition.start();
+    }
+
+    function gradeOpenSpeakingResponse(minWords) {
+      if (state.taskAnswered) return;
+      if (state.recognition && state.isListeningMic) {
+        try { state.recognition.stop(); } catch (e) {}
+      }
+
+      const textarea = document.getElementById("open-response-textarea");
+      const rawText = (textarea ? textarea.value : "").trim();
+      const words = rawText ? rawText.split(/\s+/).filter(Boolean) : [];
+
+      if (words.length < 4) {
+        showToast("Responde con una oración completa en inglés (mínimo 4 palabras) para evaluar.", "warning");
+        return;
+      }
+
+      state.taskAnswered = true;
+      const task = state.queue[state.currentIndex];
+      const lvlCfg = getLevelConfig(task.level, state.ageMode);
+      const cleanWords = words.map(w => normalizeWord(w));
+      const cleanSet = new Set(cleanWords);
+
+      // 4-Criteria Automated Rubric Engine (0 to 100%)
+      // Criterion 1: Fluency & Word Count (up to 40%)
+      const fluencyRatio = Math.min(1, words.length / Math.max(8, minWords));
+      const fluencyScore = Math.round(fluencyRatio * 40);
+
+      // Criterion 2: Target Grammar & Connectors from Keywords_Speaking (up to 35%)
+      const targetKws = task.keywords.length > 0 ? task.keywords : ["because", "if", "will"];
+      const matchedKws = targetKws.filter(k => cleanSet.has(k.toLowerCase()));
+      const grammarRatio = Math.min(1, matchedKws.length / Math.min(2, targetKws.length));
+      const grammarScore = Math.round(grammarRatio * 35);
+
+      // Criterion 3: Lexical Variety (no repeating the exact same 3 words) (up to 15%)
+      const uniqueRatio = cleanSet.size / Math.max(1, cleanWords.length);
+      const varietyScore = uniqueRatio >= 0.65 ? 15 : 8;
+
+      // Criterion 4: Cohesive Sentence Structure (subject + verb indicators) (up to 10%)
+      const hasStructure = words.length >= 6 ? 10 : 5;
+
+      const totalPct = Math.min(100, fluencyScore + grammarScore + varietyScore + hasStructure);
+      const earnedPts = Math.round((totalPct / 100) * lvlCfg.points);
+
+      state.score += earnedPts;
+      if (totalPct >= 75) state.combo++;
+      else state.combo = 0;
+
+      state.results.push({
+        id: task.id,
+        level: task.level,
+        stageKey: lvlCfg.stageKey,
+        skill: task.skill,
+        earnedPct: totalPct,
+        earnedPts,
+        maxPts: lvlCfg.points
+      });
+
+      updateHud();
+
+      const missingKws = targetKws.filter(k => !cleanSet.has(k.toLowerCase())).slice(0, 3);
+      const rubricBreakdownHtml = `
+        <div><strong>📊 Desglose Automático (${totalPct}%):</strong></div>
+        <div>• <strong>Fluidez y extensión:</strong> ${fluencyScore}/40 pts (${words.length} palabras; meta: ${minWords}).</div>
+        <div>• <strong>Gramática y conectores:</strong> ${grammarScore}/35 pts ${matchedKws.length > 0 ? `(usaste: <span class="text-emerald-300">${matchedKws.join(", ")}</span>)` : "(sin conectores clave detectados)"}.</div>
+        <div>• <strong>Variedad léxica y estructura:</strong> ${varietyScore + hasStructure}/25 pts.</div>
+        ${missingKws.length > 0 ? `<div class="text-amber-300 pt-1">💡 <strong>Sugerencia para subir nivel:</strong> Intenta incluir conectores como <em>${missingKws.join(", ")}</em>.</div>` : ""}
+      `;
+
+      showFeedbackPanel(
+        totalPct >= 65,
+        `Evaluación Oral Completada: ${totalPct}% (+${earnedPts}/${lvlCfg.points} pts)`,
+        `Tema: ${task.grammar} (${task.cefr}).`,
+        rubricBreakdownHtml
+      );
+    }
+
+    /* -------------------- FEEDBACK & PROGRESSION -------------------- */
+    function showFeedbackPanel(isPositive, title, explanation, rubricHtml = "") {
+      const box = document.getElementById("arena-feedback-box");
+      const icon = document.getElementById("feedback-icon");
+      const titleEl = document.getElementById("feedback-title");
+      const expEl = document.getElementById("feedback-explanation");
+      const rubricEl = document.getElementById("feedback-rubric-details");
+      const nextBtn = document.getElementById("btn-next-task");
+
+      box.classList.remove("hidden", "border-l-emerald-400", "border-l-rose-400");
+      box.classList.add(isPositive ? "border-l-emerald-400" : "border-l-rose-400");
+
+      icon.textContent = isPositive ? "✅" : "💡";
+      titleEl.textContent = title;
+      expEl.textContent = explanation;
+
+      if (rubricHtml) {
+        rubricEl.innerHTML = rubricHtml;
+        rubricEl.classList.remove("hidden");
+      } else {
+        rubricEl.innerHTML = "";
+        rubricEl.classList.add("hidden");
+      }
+
+      const isLast = state.currentIndex >= state.queue.length - 1;
+      nextBtn.textContent = isLast ? "Ver Diagnóstico Final 🏆" : "Siguiente Nivel →";
+
+      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function advanceTask() {
+      if (state.currentIndex < state.queue.length - 1) {
+        state.currentIndex++;
+        renderCurrentTask();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        finishAndRenderReport();
+      }
+    }
+
+    /**
+     * ============================================================================
+     * FINAL REPORT & CEFR PLACEMENT (A1 -> B2)
+     * ============================================================================
+     */
+    function finishAndRenderReport() {
+      stopAllAudioAndTimers();
+      document.body.classList.remove("stage-a1", "stage-a2", "stage-b1", "stage-b2");
+      document.getElementById("view-arena").classList.add("hidden");
+      document.getElementById("hud-panel").classList.add("hidden");
+      document.getElementById("view-report").classList.remove("hidden");
+
+      const maxPts = state.maxPossibleScore || 1;
+      const avgPct = Math.min(100, Math.round((state.score / maxPts) * 100));
+      const isAdult = state.ageMode === "adults";
+
+      let rankTitle = isAdult ? "A1 Foundations — CEFR Placement" : "A1 Explorers — Dogito's Star 🐶";
+      let advice = "Buen inicio. Refuerza los niveles 1 y 2 para consolidar estructuras básicas en presente, vocabulario cotidiano y comprensión auditiva.";
+
+      if (avgPct >= 90) {
+        rankTitle = isAdult ? "B2 Upper-Intermediate — Pathfinders Mastery 🏛️" : "B2 Pathfinders — Kingly's Royal Champion 👑";
+        advice = "¡Sobresaliente! Dominaste estructuras complejas de B1 y B2 incluyendo condicionales avanzados, conectores de contraste y fluidez oral.";
+      } else if (avgPct >= 75) {
+        rankTitle = isAdult ? "B1 Intermediate — Independent User 📕" : "B1 Leaders — Kingly's Vanguard 🦁";
+        advice = "¡Excelente desempeño! Manejas con soltura tiempos pasados, futuros y condicionales reales. Practica los niveles 9 y 10 para consolidar B2.";
+      } else if (avgPct >= 55) {
+        rankTitle = isAdult ? "A2 / A2+ Pre-Intermediate 📗" : "A2/A2+ Detectives — Mooney's Investigator 🐱";
+        advice = "¡Muy buen avance! Ya dominas pasado simple, continuo y planes futuros. Sigue practicando los niveles 7 al 10 para dar el salto a B1.";
+      }
+
+      document.getElementById("report-rank-title").textContent = rankTitle;
+      const modeLabel = state.mode === "full" ? "Evaluación Completa (30 Retos)" : `Bloque ${state.mode.toUpperCase()} (10 Niveles)`;
+      document.getElementById("report-agent-subtitle").textContent = `${state.agentName} • ${state.ageGroupLabel} • ${modeLabel}`;
+      document.getElementById("report-total-score").textContent = `${avgPct}%`;
+      document.getElementById("report-bonus-pts").textContent = `${state.score}/${maxPts} pts (+${state.bonusPoints} bonus)`;
+      document.getElementById("report-summary-advice").textContent = advice;
+
+      const calcGroupPct = (filterFn) => {
+        const subset = state.results.filter(filterFn);
+        if (!subset.length) return null;
+        const earned = subset.reduce((a, b) => a + b.earnedPts, 0);
+        const possible = subset.reduce((a, b) => a + b.maxPts, 0);
+        return Math.round((earned / possible) * 100);
+      };
+
+      const skillMetrics = [
+        { key: "reading", label: "📖 Reading Comprehension", pct: calcGroupPct(r => r.skill === "reading"), color: "bg-cyan-400" },
+        { key: "listening", label: "🎧 Listening Comprehension", pct: calcGroupPct(r => r.skill === "listening"), color: "bg-amber-400" },
+        { key: "speaking", label: "🎙️ Speaking (Auto-Evaluado)", pct: calcGroupPct(r => r.skill === "speaking"), color: "bg-emerald-400" }
+      ];
+
+      const stageMetrics = [
+        { key: "a1", label: "Niveles 1–2: A1 (Foundations)", pct: calcGroupPct(r => r.stageKey === "a1"), color: "bg-emerald-400" },
+        { key: "a2", label: "Niveles 3–6: A2 / A2+ (Pre-Int)", pct: calcGroupPct(r => r.stageKey === "a2" || r.stageKey === "a2plus"), color: "bg-cyan-400" },
+        { key: "b1", label: "Niveles 7–8: B1 (Intermediate)", pct: calcGroupPct(r => r.stageKey === "b1"), color: "bg-amber-400" },
+        { key: "b2", label: "Niveles 9–10: B2 (Upper-Int)", pct: calcGroupPct(r => r.stageKey === "b2"), color: "bg-purple-400" }
+      ];
+
+      renderProgressBars("report-skill-bars", skillMetrics);
+      renderProgressBars("report-stage-bars", stageMetrics);
+
+      try {
+        const attempts = parseInt(localStorage.getItem("edukinglish_attempts") || "0", 10) + 1;
+        localStorage.setItem("edukinglish_attempts", String(attempts));
+
+        const prevStreak = parseInt(localStorage.getItem("edukinglish_streak") || "0", 10);
+        localStorage.setItem("edukinglish_streak", avgPct >= 60 ? String(prevStreak + 1) : "0");
+
+        if (state.mode === "full") {
+          const prevBest = parseInt(localStorage.getItem("edukinglish_best_full") || "0", 10);
+          if (avgPct > prevBest) {
+            localStorage.setItem("edukinglish_best_full", String(avgPct));
+          }
+        }
+      } catch (e) {}
+
+      const testedSkills = skillMetrics.filter(s => s.pct !== null).sort((a, b) => a.pct - b.pct);
+      const weakestSkillName = testedSkills.length > 0 ? testedSkills[0].key.toUpperCase() : "NINGUNA";
+      const weakBtn = document.getElementById("btn-practice-weakest");
+      if (testedSkills.length > 0) {
+        window.__weakestSkillKey = testedSkills[0].key;
+        weakBtn.textContent = `🎯 Reforzar ${weakestSkillName} (${testedSkills[0].pct}%)`;
+      }
+
+      const reportPayload = {
+        Fecha: new Date().toLocaleString("es-MX"),
+        Nombre_Alumno: state.agentName,
+        Edad_Grupo: state.ageGroupLabel,
+        Puntaje_Reading: skillMetrics[0].pct ?? 0,
+        Puntaje_Listening: skillMetrics[1].pct ?? 0,
+        Puntaje_Speaking: skillMetrics[2].pct ?? 0,
+        Puntaje_Total: avgPct,
+        Nivel_Alcanzado: rankTitle,
+        Area_Refuerzo: weakestSkillName,
+        Detalles_Sesion: `${modeLabel} | Base: ${state.score}/${maxPts} pts | Bonus: ${state.bonusPoints}`
+      };
+      window.__latestReportPayload = reportPayload;
+
+      sendResultsToSheets(reportPayload);
+    }
+
+    function renderProgressBars(containerId, items) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = items.map(item => {
+        const isTested = item.pct !== null;
+        const val = isTested ? item.pct : 0;
+        const labelVal = isTested ? `${val}%` : "No evaluado";
+        return `
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-semibold text-slate-200">${item.label}</span>
+              <span class="font-mono-code font-bold ${isTested ? "text-white" : "text-slate-500"}">${labelVal}</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-slate-900 overflow-hidden border border-slate-800">
+              <div class="h-full rounded-full ${isTested ? item.color : "bg-slate-700"} transition-all duration-500" style="width: ${val}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function practiceWeakestSkill() {
+      const target = window.__weakestSkillKey || "reading";
+      startSession(target);
+    }
+
+    function copyReportToClipboard() {
+      const r = window.__latestReportPayload;
+      if (!r) return;
+
+      const textSummary =
+`👑 *EDUKINGLISH — RESULTADOS EVALUACIÓN PROGRESIVA (A1 → B2)*
+👤 *Estudiante:* ${r.Nombre_Alumno} (${r.Edad_Grupo})
+🏅 *Nivel Alcanzado:* ${r.Nivel_Alcanzado}
+🏆 *Dominio Global:* ${r.Puntaje_Total}%
+
+📊 *Desglose por Habilidad:*
+• Reading: ${r.Puntaje_Reading}%
+• Listening: ${r.Puntaje_Listening}%
+• Speaking: ${r.Puntaje_Speaking}%
+
+🎯 *Área recomendada a reforzar:* ${r.Area_Refuerzo}`;
+
+      const tempArea = document.createElement("textarea");
+      tempArea.value = textSummary;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand("copy");
+        showToast("¡Reporte copiado! Listo para compartir por WhatsApp.", "success");
+      } catch (err) {
+        showToast("No se pudo copiar automáticamente.", "warning");
+      }
+      document.body.removeChild(tempArea);
+    }
+  </script>
+</body>
+</html>

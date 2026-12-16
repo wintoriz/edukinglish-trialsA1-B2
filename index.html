@@ -221,7 +221,7 @@
 
     <!-- Top Academy Header -->
     <header class="dossier-card rounded-2xl p-4 sm:p-5 mb-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="flex items-center gap-3.5">
+      <div id="header-brand-trigger" class="flex items-center gap-3.5 select-none">
         <!-- Crest / Emblem -->
         <div id="header-emblem-box" class="w-14 h-14 rounded-2xl bg-slate-900 border border-amber-500/40 flex items-center justify-center shrink-0 shadow-inner">
           <svg viewBox="0 0 64 64" class="w-11 h-11" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Edukinglish Crest">
@@ -267,8 +267,8 @@
         <button
           id="btn-open-settings"
           onclick="toggleSettingsModal(true)"
-          title="Configuración de Google Sheets"
-          class="p-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 text-xs font-bold cursor-pointer shrink-0"
+          title="Configuración de Google Sheets (Modo Profesor)"
+          class="hidden p-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 text-xs font-bold cursor-pointer shrink-0"
         >
           ⚙️
         </button>
@@ -872,12 +872,50 @@
 
     /**
      * ============================================================================
-     * INITIALIZATION & AGE-ADAPTIVE UI RENDERER
+     * INITIALIZATION, TEACHER SECRET ACCESS & AGE-ADAPTIVE UI RENDERER
      * ============================================================================
      */
+    function setupTeacherSecretTriggers() {
+      // 1. URL query parameter trigger (?admin=1)
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("admin") === "1") {
+          const settingsBtn = document.getElementById("btn-open-settings");
+          if (settingsBtn) settingsBtn.classList.remove("hidden");
+          toggleSettingsModal(true);
+        }
+      } catch (e) {}
+
+      // 2. Triple-click trigger (within 800ms) on the Edukinglish logo/brand header
+      const brandTrigger = document.getElementById("header-brand-trigger");
+      if (brandTrigger) {
+        let clickCount = 0;
+        let clickTimer = null;
+
+        brandTrigger.addEventListener("click", () => {
+          clickCount++;
+          if (clickTimer) clearTimeout(clickTimer);
+
+          if (clickCount >= 3) {
+            clickCount = 0;
+            const settingsBtn = document.getElementById("btn-open-settings");
+            if (settingsBtn) settingsBtn.classList.remove("hidden");
+            toggleSettingsModal(true);
+            showToast("🔐 Acceso de Profesor desbloqueado.", "info");
+            return;
+          }
+
+          clickTimer = setTimeout(() => {
+            clickCount = 0;
+          }, 800);
+        });
+      }
+    }
+
     window.onload = function () {
       loadSavedProfile();
       applyAgeModeTheme();
+      setupTeacherSecretTriggers();
       if ("speechSynthesis" in window) {
         window.speechSynthesis.getVoices();
       }
